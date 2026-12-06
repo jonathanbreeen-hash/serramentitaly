@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERRAMENTITALY | Finestre, Porte e Infissi di Qualità</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter per massima leggibilità ed eleganza -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           STILE PULITO, LUMINOSO ED ELEGANTE - SERRAMENTITALY.IT
+           ========================================================================== */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Sottile linea tricolore italiana sotto il logo */
+        .tricolore-bar {
+            height: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #16a34a 0%, #16a34a 33.3%, #e2e8f0 33.3%, #e2e8f0 66.6%, #dc2626 66.6%, #dc2626 100%);
+        }
+
+        /* Animazione leggera ed elegante di ingresso */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.75s ease-out forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.12s; opacity: 0; }
+        .animate-delay-2 { animation-delay: 0.24s; opacity: 0; }
+
+        /* Effetto sollevamento discreto sulle schede prodotto */
+        .product-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -8px rgba(15, 42, 74, 0.12);
+            border-color: #93c5fd;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-900 selection:text-white">
+
+    <!-- BANNER AUTOMATICO SBLOCCO AUDIO (APPARE SOLO SE IL BROWSER BLOCCA L'AUTOPLAY ALL'APERTURA) -->
+    <div id="audio-autoplay-banner" class="hidden fixed inset-x-0 bottom-5 z-50 px-4 flex justify-center pointer-events-none">
+        <div class="pointer-events-auto max-w-md w-full bg-[#0f2a4a]/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-2xl border border-blue-400/30 flex items-center justify-between gap-3 animate-fade-up">
+            <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-lg shrink-0 animate-pulse">🎙️</span>
+                <div class="text-left">
+                    <div class="text-xs font-extrabold tracking-wide text-blue-200 uppercase">Benvenuto su SERRAMENTITALY</div>
+                    <div class="text-xs text-slate-200">Tocca per avviare la spiegazione vocale del sito</div>
+                </div>
+            </div>
+            <button type="button" onclick="sbloccaEAvviaTuttoSubito()"
+                class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md transition-all cursor-pointer">
+                🔊 Avvia
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         1. PRIMA INTERFACCIA (HERO SECTION LUMINOSA, PULITA E CENTRATA)
+         ========================================================================== -->
+    <section id="home" class="relative bg-gradient-to-b from-slate-50 via-blue-50/40 to-white pt-10 pb-14 sm:pt-14 sm:pb-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="space-y-6 animate-fade-up flex flex-col items-center">
+                <!-- Barra superiore: Badge Made in Italy + Controllo Guida Vocale -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs text-xs font-semibold text-[#0f2a4a]">
+                        <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                        <span>Artigianato & Tecnologia Made in Italy</span>
+                    </div>
+
+                    <button type="button" id="btn-toggle-audio" onclick="toggleAudioSottofondo()"
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 shadow-2xs text-xs font-bold text-[#0f2a4a] transition-all cursor-pointer">
+                        <span id="audio-status-dot" class="flex h-2 w-2 rounded-full bg-blue-600"></span>
+                        <span id="audio-btn-label">🔊 Ascolta Guida Vocale</span>
+                    </button>
+                </div>
+
+                <!-- Logo Principale nella Hero -->
+                <div class="inline-block bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-sm text-left">
+                    <div class="flex items-center gap-3.5">
+                        <svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" fill="none">
+                            <rect x="6" y="6" width="52" height="52" rx="6" fill="#0f2a4a"/>
+                            <rect x="14" y="13" width="16" height="38" rx="1.5" fill="#3b82f6" fill-opacity="0.35" stroke="#ffffff" stroke-width="2.5"/>
+                            <rect x="34" y="13" width="16" height="38" rx="1.5" fill="#93c5fd" fill-opacity="0.35" stroke="#ffffff" stroke-width="2.5"/>
+                        </svg>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2a4a] leading-none">
+                                SERRAMENT<span class="text-blue-600">ITALY</span>
+                            </div>
+                            <div class="tricolore-bar w-full mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0f2a4a] tracking-tight leading-[1.15]">
+                    La qualità dei serramenti italiani, a casa tua.
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                    Finestre in PVC, Alluminio, Legno-Alluminio, Zanzariere e Tapparelle su misura. Massima luminosità, isolamento termico e acustico certificato per il benessere della tua famiglia.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3.5 pt-2 w-full sm:w-auto">
+                    <a href="#catalogo" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#1a365d] hover:bg-blue-800 text-white font-semibold text-base shadow-md transition-all">
+                        Calcola ora il tuo preventivo
+                    </a>
+                    <a href="#contatti" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#1a365d] border border-slate-300 font-semibold text-base shadow-2xs transition-all">
+                        Contatta lo showroom
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. CATALOGO PRODOTTI CON GRIGLIA LATERALE & COMPARATORE MISURE / PREZZO
+         ========================================================================== -->
+    <section id="catalogo" class="py-14 sm:py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Intestazione Sezione -->
+            <div class="max-w-3xl mb-10">
+                <span class="inline-block text-xs font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                    Configuratore & Listino Interattivo
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a365d] mt-3 tracking-tight">
+                    Scegli la categoria di prodotto
+                </h2>
+                <p class="text-slate-600 mt-2.5 text-base">
+                    Clicca su un prodotto per aprire la sua scheda dedicata, scegliere colori e misure, calcolare il prezzo e aggiungerlo al preventivo.
+                </p>
+            </div>
+
+            <!-- ======================================================================
+                 VISTA 1: PAGINA PRINCIPALE CATALOGO (SOLO GRIGLIA PRODOTTI PULITA)
+                 ====================================================================== -->
+            <div id="vista-catalogo-principale" class="space-y-8">
+                <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-[#1a365d]">
+                                Catalogo Prodotti SERRAMENTITALY (6)
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Seleziona un prodotto per aprire la pagina dedicata con misure, colori e listino</p>
+                        </div>
+                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200/70">
+                            Prezzi Fabbrica su Misura
+                        </span>
+                    </div>
+
+                    <!-- Griglia a 2 colonne pulita dei 6 prodotti -->
+                    <div id="product-sidebar-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Popolato dinamicamente via JavaScript -->
+                    </div>
+
+                    <!-- Box informativo rapido sotto la griglia -->
+                    <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="font-bold text-[#1a365d] mb-0.5">💡 Come funziona il calcolo?</div>
+                            Il prezzo viene calcolato al m² (con fatturazione minima tecnica di 1,00 m² per finestre e 1,50 m² per porte). IVA e posa in opera vengono dettagliate nel preventivo finale.
+                        </div>
+                        <div id="sidebar-cart-badge" class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200">
+                            <div class="flex items-center gap-3 text-xs font-bold text-[#1a365d]">
+                                <span>📋 Preventivo: <span id="sidebar-cart-count" class="px-2 py-0.5 rounded-full bg-[#1a365d] text-white text-[11px]">0</span></span>
+                                <span>Totale: <span id="sidebar-cart-total" class="font-extrabold">0 €</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================================================
+                 VISTA 2: PAGINA DEDICATA AL SINGOLO PRODOTTO (SI APRE AL CLIC)
+                 ====================================================================== -->
+            <div id="vista-prodotto-dedicata" class="hidden space-y-6">
+                <!-- Barra Navigazione Dedicata ("Torna al Catalogo" + Breadcrumb + Riepilogo Preventivo) -->
+                <div class="bg-slate-50 rounded-2xl p-4 sm:px-6 border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="tornaAlCatalogo()"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#1a365d] text-[#1a365d] hover:text-white border border-slate-300 font-bold text-xs sm:text-sm shadow-2xs transition-all cursor-pointer">
+                            <span>← Torna a tutti i prodotti</span>
+                        </button>
+                        <div class="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+                            <span>Catalogo</span>
+                            <span>/</span>
+                            <span id="breadcrumb-prodotto-attivo" class="font-extrabold text-[#1a365d]">Finestra in PVC</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <a href="#riepilogo-preventivo" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1a365d] border border-blue-200 text-xs font-bold transition-all">
+                            <span>📋 Elenco Preventivo</span>
+                            <span id="topbar-cart-count" class="px-2 py-0.5 rounded-full bg-[#1a365d] text-white text-[11px]">0</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CONTENUTO ESCLUSIVO DEL PRODOTTO SELEZIONATO -->
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <!-- BLOCCO B: CALCOLATORE MISURE & PREZZO IN TEMPO REALE (SUBITO IN CIMA A PRIMO IMPATTO) -->
+                    <div id="calcolatore-prezzo-box" class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm scroll-mt-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-slate-200/80">
+                            <div>
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">
+                                    Preventivo Istantaneo
+                                </span>
+                                <h4 class="text-lg font-extrabold text-[#1a365d]">Calcolatore Misure & Prezzo</h4>
+                                <p class="text-xs text-slate-500">Inserisci le dimensioni in centimetri per aggiornare il prezzo istantaneamente</p>
+                            </div>
+                            <button type="button" onclick="resetMisure()" class="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs transition-colors cursor-pointer">
+                                Ripristina misure standard
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
+                            <!-- Controlli Larghezza e Altezza -->
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold text-[#1a365d] mb-1.5">
+                                        <label for="calc-width">Larghezza (cm)</label>
+                                        <span class="text-slate-400 font-normal">40 – 400 cm</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <input type="number" id="calc-width" value="120" min="40" max="400" class="w-24 px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-[#1a365d] focus:outline-none focus:border-blue-600">
+                                        <input type="range" id="calc-width-slider" value="120" min="40" max="400" class="w-full accent-[#1a365d] cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold text-[#1a365d] mb-1.5">
+                                        <label for="calc-height">Altezza (cm)</label>
+                                        <span class="text-slate-400 font-normal">40 – 300 cm</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <input type="number" id="calc-height" value="140" min="40" max="300" class="w-24 px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-[#1a365d] focus:outline-none focus:border-blue-600">
+                                        <input type="range" id="calc-height-slider" value="140" min="40" max="300" class="w-full accent-[#1a365d] cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2.5 pt-1">
+                                    <div id="wrapper-ante">
+                                        <label for="calc-ante" class="block text-[11px] font-bold text-slate-600 mb-1">Apertura</label>
+                                        <select id="calc-ante" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-[#1a365d] focus:outline-none focus:border-blue-600">
+                                            <option value="1">1 Anta</option>
+                                            <option value="2" selected>2 Ante</option>
+                                        </select>
+                                    </div>
+                                    <div id="wrapper-vetro">
+                                        <label for="calc-vetro" class="block text-[11px] font-bold text-slate-600 mb-1">Vetro</label>
+                                        <select id="calc-vetro" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-[#1a365d] focus:outline-none focus:border-blue-600">
+                                            <option value="1" selected>Doppio Basso-Em.</option>
+                                            <option value="1.15">Triplo (+15%)</option>
+                                            <option value="1.12">Acustico (+12%)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="calc-qty" class="block text-[11px] font-bold text-slate-600 mb-1">Quantità</label>
+                                        <input type="number" id="calc-qty" value="1" min="1" max="50" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-[#1a365d] focus:outline-none focus:border-blue-600">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Box Risultato Prezzo Stimato -->
+                            <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between space-y-4">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs text-slate-500">
+                                        <span>Superficie calcolata:</span>
+                                        <span id="calc-area" class="font-bold text-slate-700">1,68 m²</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-500">
+                                        <span>Prezzo singolo pezzo:</span>
+                                        <span id="calc-unit-price" class="font-bold text-slate-700">588 €</span>
+                                    </div>
+                                    <div class="border-t border-slate-100 pt-2.5 flex items-baseline justify-between">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Totale Stimato</span>
+                                        <span id="calc-total-price" class="text-3xl font-extrabold text-[#1a365d]">588 €</span>
+                                    </div>
+                                    <div id="calc-bonus-box" class="bg-emerald-50 border border-emerald-200/80 rounded-lg px-3 py-2 flex items-center justify-between">
+                                        <span class="text-[11px] font-semibold text-emerald-800">Con Bonus Infissi 50%:</span>
+                                        <span id="calc-bonus-price" class="text-sm font-extrabold text-emerald-700">294 €</span>
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="inviaConfigurazioneAlModulo()" class="w-full py-3 px-4 rounded-xl bg-[#1a365d] hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
+                                    + Aggiungi alla Lista Preventivo
+                                </button>
+                                <div id="toast-aggiunto" class="hidden text-center text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg py-1.5 px-2">
+                                    ✓ Prodotto aggiunto all'elenco preventivo!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCCO C: COMPARATORE RAPIDO MATERIALI / MODELLI A PARITÀ DI MISURE -->
+                    <div id="comparatore-diretto-box" class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div>
+                                <span id="comp-kicker" class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Confronto Diretto</span>
+                                <h4 class="text-lg font-extrabold text-[#1a365d]">
+                                    <span id="comp-title-prefix">Confronta i materiali a parità di misure</span> (<span id="comp-dims-label">120 × 140 cm</span>)
+                                </h4>
+                            </div>
+
+                            <!-- Scelta rapida finitura Standard / RAL vs Effetto Legno (+15%) vicino al comparatore -->
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80 shadow-2xs">
+                                    <button type="button" id="btn-comp-cat-standard" onclick="impostaCategoriaColore('standard')"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1a365d] text-white transition-all cursor-pointer">
+                                        Standard / RAL
+                                    </button>
+                                    <button type="button" id="btn-comp-cat-legno" onclick="impostaCategoriaColore('legno')"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#1a365d] transition-all cursor-pointer">
+                                        Effetto Legno (+15%)
+                                    </button>
+                                </div>
+                                <span id="comp-subtitle" class="hidden sm:inline text-xs text-slate-400">Clicca su un materiale per selezionarlo</span>
+                            </div>
+                        </div>
+
+                        <div id="material-comparator-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Popolato dinamicamente via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- BLOCCO A: SCHEDA PRODOTTO ATTIVA & DISEGNO TECNICO DINAMICO (NASCOSTA QUANDO È APERTA LA VETRINA ZANZARIERE) -->
+                    <div id="blocco-scheda-standard-prodotto" class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <!-- Disegno tecnico dinamico del serramento -->
+                            <div class="md:col-span-5 bg-slate-50 rounded-xl p-5 border border-slate-200/80 flex flex-col items-center justify-center">
+                                <div id="dynamic-svg-container" class="w-full flex items-center justify-center">
+                                    <!-- SVG generato via JS -->
+                                </div>
+                                <span id="dimension-caption" class="text-xs font-semibold text-slate-500 mt-2">
+                                    120 × 140 cm • Bianco RAL 9010
+                                </span>
+                            </div>
+
+                            <!-- Descrizione, Dati Tecnici e Selettori Colori -->
+                            <div class="md:col-span-7 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span id="badge-categoria" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700">
+                                        Infissi
+                                    </span>
+                                    <span id="selected-product-baseprice" class="text-sm font-extrabold text-[#1a365d]">
+                                        Da 320 € / m²
+                                    </span>
+                                </div>
+
+                                <h3 id="selected-product-title" class="text-2xl font-extrabold text-[#1a365d] leading-tight">
+                                    Finestra in PVC (1 o 2 Ante)
+                                </h3>
+
+                                <p id="selected-product-desc" class="text-sm text-slate-600 leading-relaxed">
+                                    Profilo multicamera ad altissimo isolamento termo-acustico con guarnizioni a tripla battuta.
+                                </p>
+
+                                <div class="grid grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                        <span class="block text-[10px] font-bold uppercase text-slate-400">Trasmittanza Termica</span>
+                                        <span id="spec-uw" class="text-sm font-extrabold text-[#1a365d]">0,95 W/m²K</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                        <span class="block text-[10px] font-bold uppercase text-slate-400">Isolamento Acustico</span>
+                                        <span id="spec-db" class="text-sm font-extrabold text-[#1a365d]">fino a 44 dB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SELETTORI COLORI PROFILO & ACCESSORI -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-200/80">
+                            <div class="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/70 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-[#1a365d]">1. Colore Profilo / Alluminio</span>
+                                    <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5">
+                                        <button type="button" id="btn-cat-standard" onclick="impostaCategoriaColore('standard')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#1a365d] text-white transition-all cursor-pointer">
+                                            Standard / RAL
+                                        </button>
+                                        <button type="button" id="btn-cat-legno" onclick="impostaCategoriaColore('legno')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-[#1a365d] transition-all cursor-pointer">
+                                            Effetto Legno (+15%)
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="swatches-profilo" class="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+                            </div>
+
+                            <div class="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/70 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-[#1a365d]">2. Colore Accessori</span>
+                                    <span id="label-colore-accessori" class="text-[11px] font-semibold text-blue-600">Cromo Satinato (Incluso)</span>
+                                </div>
+                                <div id="swatches-accessori" class="grid grid-cols-2 gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Colori Telaio Dedicati (Colori RAL, Raffaello, Effetto Legno & Ossidati cliccabili) -->
+                        <div class="bg-slate-100/90 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                                <h4 class="text-lg font-extrabold text-[#1a365d]">Colori del Telaio</h4>
+                                <span class="text-xs font-semibold text-slate-500">Clicca su un campione per applicarlo al preventivo</span>
+                            </div>
+
+                            <!-- Colori RAL -->
+                            <div class="space-y-2">
+                                <h5 class="text-sm font-bold text-[#1a365d]">Colori RAL</h5>
+                                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'ral-9001')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-slate-300 shadow-2xs group-hover:scale-105 transition-transform" style="background: #e5ddd3;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAL 9001</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'ral-1013')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-slate-300 shadow-2xs group-hover:scale-105 transition-transform" style="background: #d8cfc0;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAL 1013</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'ral-6005')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #112a1e;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAL 6005 OPACO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'bianco-ral')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-slate-300 shadow-2xs group-hover:scale-105 transition-transform" style="background: #f8fafc;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAL 9010</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'tdm-verniciato')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #231712;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">TDM VERNICIATO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'ral-8017')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #2e1a16;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAL 8017 OPACO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'nero-opaco')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #0f172a;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAL 9005 OPACO</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Colori Raffaello (Effetto Puntinato) -->
+                            <div class="space-y-2">
+                                <h5 class="text-sm font-bold text-[#1a365d]">Colori Raffaello (Effetto Puntinato)</h5>
+                                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'verde-raffaello')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #0f2419;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">VERDE RAFFAELLO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'marrone-raffaello')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #2b1812;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">MARRONE RAFFAELLO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'rame-martellato')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #3d1d14;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">RAME MARTELLATO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'grigio-raffaello')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: #27272a;"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">GRIGIO RAFFAELLO</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Colori Effetto Legno -->
+                            <div class="space-y-2">
+                                <h5 class="text-sm font-bold text-[#1a365d]">Colori Effetto Legno (+15%)</h5>
+                                <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'noce-medio')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #4a2511 0%, #2b1408 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">NOCE MEDIO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'douglas')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #b45309 0%, #92400e 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">DOUGLAS 335/8</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'noce-renolit')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #592c13 0%, #381908 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">NOCE RENOLIT</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'ciliegio-scuro')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #8c3719 0%, #63220c 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">CILIEGIO 317/80 R</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'ciliegio-321')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #7c2d12 0%, #581c08 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">CILIEGIO 321/79</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'renolit-ciliegio')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #9a3412 0%, #6c220a 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">CILIEGIO RENOLIT</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'noce-102')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #3b1e10 0%, #1f0e06 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">NOCE 102/70 R</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('legno', 'ciliegio-scurissimo')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #471c10 0%, #240b05 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">CILIEGIO 317/70 R</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Colori Ossidati -->
+                            <div class="space-y-2">
+                                <h5 class="text-sm font-bold text-[#1a365d]">Colori Ossidati</h5>
+                                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'ossidato-bronzo')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #523b28 0%, #382618 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">OSSIDATO BRONZO</span>
+                                    </button>
+                                    <button type="button" onclick="selezionaColoreDaScheda('standard', 'ossidato-argento')" class="group text-center cursor-pointer">
+                                        <div class="w-full aspect-square rounded-lg border border-white shadow-2xs group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);"></div>
+                                        <span class="block text-[10px] font-bold text-slate-700 mt-1">OSSIDATO ARGENTO</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- APPROFONDIMENTO TECNICO SISTEMA S 9000 (SOLO PER FINESTRA IN PVC) -->
+                        <div id="scheda-tecnica-pvc-s9000" class="hidden space-y-6 pt-4 border-t border-slate-200/80">
+                            <!-- Hero Banner System S 9000 con riquadro blu sovrapposto -->
+                            <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+                                <div class="grid grid-cols-1 lg:grid-cols-12">
+                                    <div class="lg:col-span-7 bg-[#004b93] text-white p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                                        <div class="space-y-3">
+                                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-md">
+                                                Profilo Top di Gamma • 82,5 mm
+                                            </span>
+                                            <h4 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                                System S 9000
+                                            </h4>
+                                            <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                                                Il nostro innovativo sistema combinato offre molteplici possibilità per finestre moderne, porte d'ingresso e soluzioni scorrevoli. La piattaforma S 9000 si distingue per: <strong>ampia versatilità, eccellenti prestazioni, design contemporaneo</strong>.
+                                            </p>
+                                        </div>
+                                        <div class="pt-1">
+                                            <a href="#calcolatore-prezzo-box" class="inline-block w-full sm:w-auto py-2.5 px-5 rounded-xl bg-[#003b75] hover:bg-blue-950 border border-white/30 text-white font-bold text-[11px] uppercase tracking-wider text-center transition-colors">
+                                                Per Privati: Calcola Preventivo
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <!-- Illustrazione architettonica facciata moderna con infissi S 9000 -->
+                                    <div class="lg:col-span-5 bg-gradient-to-br from-stone-200 via-stone-100 to-slate-200 p-4 flex items-center justify-center min-h-[210px]">
+                                        <svg viewBox="0 0 260 190" class="w-full h-44 rounded-xl shadow-inner bg-sky-100">
+                                            <!-- Facciata edificio moderno -->
+                                            <polygon points="95,10 260,35 260,185 95,185" fill="#e7ded5"/>
+                                            <polygon points="0,0 95,10 95,185 0,185" fill="#d6ccc2"/>
+                                            <!-- Balconi in vetro -->
+                                            <polygon points="15,48 118,58 118,86 15,76" fill="#cbd5e1" fill-opacity="0.7" stroke="#64748b" stroke-width="1.5"/>
+                                            <polygon points="15,112 118,120 118,148 15,140" fill="#cbd5e1" fill-opacity="0.7" stroke="#64748b" stroke-width="1.5"/>
+                                            <!-- Finestre moderne profilo scuro S 9000 -->
+                                            <rect x="135" y="34" width="32" height="58" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                                            <rect x="139" y="38" width="11" height="50" fill="#bae6fd" opacity="0.8"/>
+                                            <rect x="152" y="38" width="11" height="50" fill="#bae6fd" opacity="0.8"/>
+                                            <rect x="182" y="42" width="28" height="56" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                                            <rect x="186" y="46" width="20" height="48" fill="#bae6fd" opacity="0.8"/>
+                                            <rect x="224" y="49" width="26" height="54" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                                            <rect x="228" y="53" width="18" height="46" fill="#bae6fd" opacity="0.8"/>
+                                            <!-- Finestre piano inferiore -->
+                                            <rect x="135" y="108" width="32" height="62" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                                            <rect x="139" y="112" width="11" height="54" fill="#bae6fd" opacity="0.8"/>
+                                            <rect x="152" y="112" width="11" height="54" fill="#bae6fd" opacity="0.8"/>
+                                            <rect x="182" y="114" width="28" height="60" fill="#d6b899" stroke="#1e293b" stroke-width="2"/>
+                                            <rect x="224" y="119" width="26" height="58" fill="#d6b899" stroke="#1e293b" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sezione Usabile in vari contesti edilizi + Spaccato Tecnico Profilo S 9000 -->
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-5">
+                                <div class="space-y-2">
+                                    <h4 class="text-xl font-extrabold text-[#1a365d]">Usabile in vari contesti edilizi</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        <strong>S 9000 soddisfa ogni esigenza</strong> delle finestre moderne. Il <strong>innovativo sistema combinato</strong> è ideale sia per <strong>nuove costruzioni</strong> che per <strong>ristrutturazioni</strong>. Basandosi sulla piattaforma versatile, nascono <strong>finestre e porte d'ingresso</strong> contemporanee e <strong>porte alzanti scorrevoli</strong> abbinate. La <strong>tecnologia 82,5 mm</strong> garantisce <strong>alta stabilità</strong> e supporta vetri <strong>tripli funzionali</strong> fino a 52 mm o fino a <strong>54 mm</strong> con STV®. Grazie alla <strong>struttura a 6 camere</strong> e al <strong>concepimento intelligente delle guarnizioni</strong> con fino a tre livelli, S 9000 raggiunge <strong>prestazioni eccellenti</strong> in isolamento termico, acustico e resistenza atmosferica. La statica è ottimizzata per l'<strong>uso di STV®</strong>, permettendo anche <strong>elementi di grandi dimensioni</strong>.
+                                    </p>
+                                </div>
+
+                                <!-- Box Sezione 3D Profilo a 6 Camere + Triplo Vetro con Hotspot Interattivi -->
+                                <div class="rounded-xl border border-slate-200 bg-white p-5 flex flex-col md:flex-row items-center justify-center gap-6">
+                                    <div class="shrink-0 flex items-center justify-center">
+                                        <div class="relative inline-block">
+                                            <!-- Riproduzione vettoriale HD fedele al profilo GEALAN S 9000 (sempre visibile senza blocchi esterni) -->
+                                            <svg viewBox="0 0 320 350" class="w-72 sm:w-80 h-auto rounded-lg" role="img" aria-label="Sezione Profilo PVC GEALAN System S 9000">
+                                                <defs>
+                                                    <linearGradient id="anthraciteSide" x1="0%" y1="0%" x2="100%" y2="20%">
+                                                        <stop offset="0%" stop-color="#22252a"/>
+                                                        <stop offset="55%" stop-color="#2f333a"/>
+                                                        <stop offset="100%" stop-color="#1b1e23"/>
+                                                    </linearGradient>
+                                                    <linearGradient id="anthraciteTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                        <stop offset="0%" stop-color="#3a3f47"/>
+                                                        <stop offset="100%" stop-color="#25282e"/>
+                                                    </linearGradient>
+                                                    <linearGradient id="glassPane" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                        <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+                                                        <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.85"/>
+                                                        <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.6"/>
+                                                    </linearGradient>
+                                                    <linearGradient id="steelReinforcement" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                        <stop offset="0%" stop-color="#cbd5e1"/>
+                                                        <stop offset="50%" stop-color="#64748b"/>
+                                                        <stop offset="100%" stop-color="#334155"/>
+                                                    </linearGradient>
+                                                </defs>
+
+                                                <!-- Sfondo bianco pulito -->
+                                                <rect width="320" height="350" fill="#ffffff"/>
+
+                                                <!-- 1. FIANCO ESTERNO ANTRACITE IN PROSPETTIVA (Montante verticale + spalla inferiore) -->
+                                                <!-- Montante verticale esterno sinistro -->
+                                                <polygon points="34,12 118,12 118,195 34,218" fill="url(#anthraciteSide)"/>
+                                                <!-- Battuta intermedia grigio scuro -->
+                                                <polygon points="118,12 156,12 156,184 118,195" fill="#1e2024"/>
+                                                <!-- Spalla superiore orizzontale dell'anta antracite -->
+                                                <polygon points="118,175 186,162 196,174 118,195" fill="url(#anthraciteTop)"/>
+                                                <!-- Spalla inferiore telaio esterno antracite -->
+                                                <polygon points="34,218 156,184 166,225 166,334 34,274" fill="url(#anthraciteSide)"/>
+                                                <polygon points="34,218 166,225 166,242 34,232" fill="url(#anthraciteTop)"/>
+
+                                                <!-- 2. TRIPLO VETRO BASSO-EMISSIVO CON CANALINE CALDE -->
+                                                <!-- Lastra 1 (esterna) -->
+                                                <polygon points="156,12 192,12 192,175 156,184" fill="url(#glassPane)" stroke="#64748b" stroke-width="0.9"/>
+                                                <rect x="192" y="12" width="6" height="168" fill="#94a3b8" opacity="0.75"/>
+                                                <!-- Canalina calda 1 (color sughero/bronzo) -->
+                                                <polygon points="198,172 222,172 222,184 198,184" fill="#c7ab82" stroke="#785a32" stroke-width="0.8"/>
+                                                <!-- Lastra 2 (centrale) -->
+                                                <rect x="222" y="12" width="6" height="168" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                                                <!-- Canalina calda 2 (color sughero/bronzo) -->
+                                                <polygon points="228,172 252,172 252,184 228,184" fill="#c7ab82" stroke="#785a32" stroke-width="0.8"/>
+                                                <!-- Lastra 3 (interna) -->
+                                                <rect x="252" y="12" width="6" height="168" fill="#94a3b8" stroke="#475569" stroke-width="0.8"/>
+
+                                                <!-- Guarnizioni battuta vetro -->
+                                                <rect x="188" y="184" width="72" height="5" fill="#18181b"/>
+
+                                                <!-- 3. SEZIONE FRONTALE ANTA IN PVC BIANCO MULTICAMERA -->
+                                                <polygon points="164,189 278,189 278,162 288,162 288,232 164,232" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                                                <!-- Camere interne anta + rinforzo acciaio sagomato -->
+                                                <rect x="172" y="196" width="22" height="26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                                                <path d="M202,198 L256,198 L256,211 L226,211 L226,220 L256,220 L256,226 L202,226 Z" fill="none" stroke="url(#steelReinforcement)" stroke-width="3.5"/>
+                                                <rect x="264" y="196" width="18" height="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+                                                <!-- Guarnizione centrale a pinna nera -->
+                                                <polygon points="146,212 164,208 164,246 142,246" fill="#27272a"/>
+
+                                                <!-- 4. SEZIONE FRONTALE TELAIO IN PVC BIANCO A 6 CAMERE -->
+                                                <polygon points="164,246 288,246 288,292 266,292 266,322 164,322" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                                                <!-- Camere superiori telaio -->
+                                                <rect x="170" y="252" width="40" height="17" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                                                <rect x="216" y="252" width="46" height="17" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                                                <rect x="266" y="252" width="16" height="33" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                                                <!-- Camera sinistra inferiore (Hotspot 3) -->
+                                                <rect x="170" y="275" width="30" height="39" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                                                <!-- Grande rinforzo tubolare in acciaio (Hotspot 2) -->
+                                                <rect x="208" y="275" width="48" height="39" rx="2" fill="#e2e8f0" stroke="url(#steelReinforcement)" stroke-width="4.8"/>
+                                                <rect x="215" y="282" width="34" height="25" fill="#cbd5e1" opacity="0.45"/>
+                                                <!-- Piedini inferiori di aggancio telaio -->
+                                                <polygon points="170,322 176,333 182,322" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+                                                <polygon points="192,322 198,333 204,322" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+                                                <polygon points="246,322 252,333 258,322" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+                                            </svg>
+
+                                            <!-- 3 Hotspot cliccabili nelle stesse identiche posizioni della foto -->
+                                            <button type="button" onclick="mostraInfoHotspotPvc(1)" title="Alloggiamento Vetro Triplo"
+                                                style="top: 51%; left: 70%;"
+                                                class="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/95 border-2 border-[#0284c7] text-[#0284c7] font-extrabold text-sm flex items-center justify-center shadow hover:scale-110 transition-transform cursor-pointer">
+                                                +
+                                            </button>
+                                            <button type="button" onclick="mostraInfoHotspotPvc(2)" title="Rinforzo in acciaio e 6 camere"
+                                                style="top: 84%; left: 72%;"
+                                                class="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/95 border-2 border-[#0284c7] text-[#0284c7] font-extrabold text-sm flex items-center justify-center shadow hover:scale-110 transition-transform cursor-pointer">
+                                                +
+                                            </button>
+                                            <button type="button" onclick="mostraInfoHotspotPvc(3)" title="Isolamento termico camere perimetrali"
+                                                style="top: 85%; left: 57%;"
+                                                class="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/95 border-2 border-[#0284c7] text-[#0284c7] font-extrabold text-sm flex items-center justify-center shadow hover:scale-110 transition-transform cursor-pointer">
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2.5 text-xs text-slate-600 max-w-md">
+                                        <div id="pvc-hotspot-detail" class="p-3.5 rounded-xl bg-slate-50 border border-sky-200 shadow-2xs">
+                                            <div class="font-extrabold text-[#1a365d] mb-1">💡 Clicca sui simboli (+) nel profilo per i dettagli:</div>
+                                            <ul class="space-y-1 text-[11px]">
+                                                <li><strong>1. Sede Vetro fino a 52/54 mm:</strong> Supporta vetri tripli ad altissimo isolamento termo-acustico con tecnologia STV®.</li>
+                                                <li><strong>2. Struttura a 6 Camere + Rinforzo Acciaio:</strong> Profondità 82,5 mm per stabilità massima anche su grandi dimensioni.</li>
+                                                <li><strong>3. Tripla Guarnizione & Finitura Superficiale:</strong> Tenuta ermetica contro aria, acqua e rumore.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Varianti del sistema S 9000 -->
+                            <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4">
+                                <div class="space-y-1.5">
+                                    <h4 class="text-xl font-extrabold text-[#1a365d]">Varianti del sistema S 9000</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Grazie alla <strong>ridotta larghezza a vista</strong>, al <strong>design senza tempo</strong> e al caratteristico smusso a 15°, esiste una versione esteticamente coerente per ogni esigenza architettonica. Compatibile anche con lo <strong>standard Passivhaus</strong> e con <strong>GEALAN-LUMAXX®</strong> per ottenere fino al <strong>25% in più di superficie vetrata</strong>.
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="bg-white rounded-xl p-4 border border-slate-200/90 shadow-2xs">
+                                        <h5 class="text-sm font-extrabold text-[#1a365d] mb-1.5">Finestre</h5>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            Finestre a 1 o 2 ante, anta ribalta e soluzioni monostulp anche per il restauro di edifici storici.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white rounded-xl p-4 border border-slate-200/90 shadow-2xs">
+                                        <h5 class="text-sm font-extrabold text-[#1a365d] mb-1.5">Porte d'ingresso</h5>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            Portoncini d'ingresso coordinati con soglia ribassata a taglio termico e ferramenta di sicurezza.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white rounded-xl p-4 border border-slate-200/90 shadow-2xs">
+                                        <h5 class="text-sm font-extrabold text-[#1a365d] mb-1.5">Porte alzanti scorrevoli</h5>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            Grandi vetrate scorrevoli con profilo ribassato per massima luminosità e isolamento Passivhaus.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCCO Z1: VETRINA CATALOGO COMPLETO ZANZARIERE (SI APRE QUANDO CLICCHI SU "ZANZARIERE") -->
+                    <div id="vetrina-catalogo-zanzariere" class="hidden bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm space-y-8">
+                        <!-- Intestazione Centrale come nella pagina catalogo zanzariere -->
+                        <div class="text-center max-w-3xl mx-auto space-y-3">
+                            <h3 class="text-2xl sm:text-4xl font-extrabold text-[#1a365d] tracking-tight">
+                                Zanzariere su misura per porte e finestre
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Le zanzariere SERRAMENTITALY sono realizzate su misura, con resistente struttura e la qualità e il design tipici del Made in Italy. Sono disponibili sia per porte che per finestre e per ogni tipo di esigenza: zanzariere senza barriere architettoniche, dunque senza guida a pavimento o con guida ribassata, con reti antipolline, antibatteriche, pet screen per chi ha animali domestici, teli panoramici e altro ancora. Scopri l'intera gamma!
+                            </p>
+                        </div>
+
+                        <!-- Barra filtro rapido per famiglia -->
+                        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            <button type="button" onclick="filtraVetrinaZanzariere('tutte')" id="filtro-zanz-tutte" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1a365d] text-white cursor-pointer transition-all">
+                                Tutte le tipologie (30)
+                            </button>
+                            <button type="button" onclick="filtraVetrinaZanzariere('plissettate')" id="filtro-zanz-plissettate" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 cursor-pointer transition-all">
+                                Plissettate & Senza Guida
+                            </button>
+                            <button type="button" onclick="filtraVetrinaZanzariere('molla-catena')" id="filtro-zanz-molla-catena" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 cursor-pointer transition-all">
+                                A Molla, Catena & Delta
+                            </button>
+                            <button type="button" onclick="filtraVetrinaZanzariere('incasso')" id="filtro-zanz-incasso" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 cursor-pointer transition-all">
+                                Ad Incasso & Sistemi Monoblocco
+                            </button>
+                            <button type="button" onclick="filtraVetrinaZanzariere('speciali')" id="filtro-zanz-speciali" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 cursor-pointer transition-all">
+                                Big, Battente, Scorrevoli & Fisse
+                            </button>
+                        </div>
+
+                        <!-- Griglia 3 Colonne con tutte le tipologie di zanzariere e le loro immagini tecniche -->
+                        <div id="grid-vetrina-zanzariere" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Popolata dinamicamente via JS -->
+                        </div>
+                    </div>
+
+                    <!-- BLOCCO A2: SCHEDA DETTAGLIATA TIPOLOGIA ZANZARIERA (STILE SCHEDA TECNICA DEDICATA) -->
+                    <div id="scheda-dettaglio-zanzariera-wrapper" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8 scroll-mt-6">
+                        <!-- Barra navigazione interna Zanzariere -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <button type="button" onclick="tornaAlCatalogoZanzariere()" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1a365d] hover:bg-blue-800 px-4 py-2 rounded-xl cursor-pointer transition-all shadow-2xs">
+                                ← Torna a tutte le tipologie di zanzariere
+                            </button>
+                            <span id="zanz-detail-counter-badge" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                Modello 1 di 30 • Catalogo Zanzariere
+                            </span>
+                        </div>
+
+                        <!-- Intestazione Centrale Stile Scheda Prodotto -->
+                        <div class="text-center border-b border-slate-100 pb-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Scheda Tecnica & Configurazione</span>
+                            <h3 id="zanz-detail-main-title" class="text-2xl sm:text-3xl font-extrabold text-[#1a365d] mt-1">
+                                Zanzariera plissettata senza barriere a pavimento
+                            </h3>
+                        </div>
+
+                        <!-- 1. Galleria Vista Prodotto + Riquadro Azzurro Info & WhatsApp -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                            <!-- Vista Principale + Miniature -->
+                            <div class="md:col-span-6 flex flex-col sm:flex-row gap-3 items-center justify-center bg-white rounded-2xl p-4 border border-slate-200/80">
+                                <div id="zanz-detail-gallery-main" class="flex-1 flex items-center justify-center min-h-[250px]">
+                                    <!-- Immagine / Disegno Tecnico Selezionato -->
+                                </div>
+                                <div class="flex sm:flex-col gap-2.5 shrink-0">
+                                    <button type="button" id="btn-zanz-view-front" onclick="cambiaVistaZanzariera('front')"
+                                        class="w-16 h-16 rounded-xl bg-white border-2 border-[#1a365d] p-1 flex items-center justify-center overflow-hidden cursor-pointer shadow-2xs" title="Vista Modello Selezionato">
+                                        <div id="thumb-zanz-front" class="w-full h-full flex items-center justify-center"></div>
+                                    </button>
+                                    <button type="button" id="btn-zanz-view-detail" onclick="cambiaVistaZanzariera('detail')"
+                                        class="w-16 h-16 rounded-xl bg-white border border-slate-200 hover:border-blue-400 p-1 flex items-center justify-center overflow-hidden cursor-pointer" title="Dettaglio Sezione Ingombro 22mm e Guida 7mm">
+                                        <svg viewBox="0 0 80 80" class="w-full h-full">
+                                            <polygon points="22,6 32,6 32,64 22,64" fill="#1e293b"/>
+                                            <polygon points="32,6 42,6 42,60 32,60" fill="#cbd5e1"/>
+                                            <polygon points="16,64 68,48 72,53 20,70" fill="#334155"/>
+                                            <polygon points="22,63 29,61 29,67 22,69" fill="#dc2626"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Riquadro Azzurro Descrittivo + Icona Barrier-Free + Pulsante WhatsApp -->
+                            <div class="md:col-span-6 bg-[#e2edf2] rounded-2xl p-6 flex flex-col justify-between space-y-5 border border-slate-200/70">
+                                <div class="space-y-3">
+                                    <h4 id="zanz-detail-subtitle" class="text-xl font-extrabold tracking-wide text-[#1a365d] uppercase">
+                                        PLISSÈ
+                                    </h4>
+                                    <div id="zanz-detail-intro-text" class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                                        <!-- Popolato dinamicamente via JS -->
+                                    </div>
+                                </div>
+
+                                <!-- Opzioni Configurazione Rapida Zanzariera -->
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                    <div>
+                                        <label for="select-zanz-ante" class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Configurazione</label>
+                                        <select id="select-zanz-ante" class="w-full px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1a365d]">
+                                            <option value="1 Anta">1 Anta</option>
+                                            <option value="2 Ante Chiusura Centrale">2 Ante Centrale</option>
+                                            <option value="2 Ante a Seguire">2 Ante a Seguire</option>
+                                            <option value="3 o 4 Ante">3 o 4 Ante</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="select-zanz-rete" class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Tipo Rete</label>
+                                        <select id="select-zanz-rete" class="w-full px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1a365d]">
+                                            <option value="Rete Nera (Di Serie)">Rete Nera (Serie)</option>
+                                            <option value="Rete Grigia">Rete Grigia</option>
+                                            <option value="Rete Antipolline">Antipolline</option>
+                                            <option value="Pet Screen (Animali)">Pet Screen</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="select-zanz-misura" class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Rilievo</label>
+                                        <select id="select-zanz-misura" class="w-full px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1a365d]">
+                                            <option value="Misura Finita">Misura Finita</option>
+                                            <option value="Max Ingombro">Max Ingombro</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Badge Icona Barrier-Free / Caratteristica Chiave -->
+                                <div class="flex items-center gap-3 pt-1">
+                                    <div class="w-11 h-11 rounded-xl bg-white/85 border border-slate-300/70 flex items-center justify-center text-[#1a365d] shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="5" r="2" stroke-width="2"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v5l3 3m-6-1a4 4 0 107.46 2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div id="zanz-detail-badge-title" class="text-xs font-extrabold uppercase tracking-wider text-[#1a365d]">BARRIER-FREE</div>
+                                        <div id="zanz-detail-badge-sub" class="text-[11px] text-slate-600">Senza guida o barriere a pavimento • UNI EN 13561:2015</div>
+                                    </div>
+                                </div>
+
+                                <!-- Pulsante Richiedi Informazioni WhatsApp -->
+                                <a id="zanz-whatsapp-link" href="#contatti"
+                                    class="w-full py-3 px-5 rounded-xl bg-[#158068] hover:bg-[#116955] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2.5">
+                                    <span>Richiedi informazioni sul prodotto</span>
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 2. Vantaggi & Guida Ribassata -->
+                        <div id="zanz-detail-advantages" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            <!-- Popolato via JS -->
+                        </div>
+
+                        <!-- 3. Tabella Dimensioni Consigliate Prodotto (Interattiva: cliccando una cella imposta le misure nel calcolatore!) -->
+                        <div class="space-y-3 pt-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-lg font-extrabold text-[#1a365d]">Dimensioni consigliate prodotto</h4>
+                                <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">💡 Clicca su una casella per impostare subito le misure nel calcolatore</span>
+                            </div>
+
+                            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                                <table class="w-full text-center text-[11px] border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100 text-[#1a365d] font-bold border-b border-slate-200">
+                                            <th class="p-2 border-r border-slate-200 text-left min-w-[105px]">Larghezza \ Altezza</th>
+                                            <th class="p-1.5 border-r border-slate-200">210-213</th>
+                                            <th class="p-1.5 border-r border-slate-200">216-219</th>
+                                            <th class="p-1.5 border-r border-slate-200">222-225</th>
+                                            <th class="p-1.5 border-r border-slate-200">228-231</th>
+                                            <th class="p-1.5 border-r border-slate-200">234-237</th>
+                                            <th class="p-1.5 border-r border-slate-200">240-243</th>
+                                            <th class="p-1.5 border-r border-slate-200">246-249</th>
+                                            <th class="p-1.5 border-r border-slate-200">252-255</th>
+                                            <th class="p-1.5 border-r border-slate-200 bg-sky-50">258-261</th>
+                                            <th class="p-1.5 bg-sky-50">264-270</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="zanz-size-matrix-body" class="divide-y divide-slate-200 text-slate-700">
+                                        <!-- Popolato dinamicamente via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p class="text-xs text-slate-600 bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 leading-relaxed">
+                                <strong class="text-amber-900">NB * Attenzione!</strong> - I moduli evidenziati in azzurro (da 49 a 120) non sono consigliati in zone con forte presenza di vento, nel qual caso non è garantito l'impacchettamento totale della rete all'interno del profilo.
+                            </p>
+                        </div>
+
+                        <!-- 4. Fissaggio Frontale Zanzariera -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80 space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <h4 class="text-base sm:text-lg font-extrabold text-[#1a365d]">Fissaggio frontale & indicazioni rilievo misure</h4>
+                            <p>Le dimensioni per il fissaggio frontale devono essere trasmesse in millimetri (o centimetri nel calcolatore sottostante) indicando base per altezza:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong class="text-[#1a365d]">Misura finita:</strong> la zanzariera verrà fornita con le stesse misure indicate. Il kit verrà fornito con misure aumentate in relazione alla versione richiesta.</li>
+                                <li><strong class="text-[#1a365d]">Misura max ingombro (specificare):</strong> la zanzariera verrà fornita con dimensioni ridotte in relazione alla versione richiesta. Il kit verrà fornito con le stesse misure indicate.</li>
+                            </ul>
+                            <p class="text-xs italic text-slate-500 pt-1">
+                                Esempio: misura max ingombro versione A, la zanzariera verrà fornita con dimensioni ridotte di 30 mm in larghezza e 15 mm in altezza.
+                            </p>
+                        </div>
+
+                        <!-- 5. Colori Telaio Dedicati (Effetto Legno & Effetto Ossidato cliccabili) -->
+                        <div class="bg-slate-100/90 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                                <h4 class="text-lg font-extrabold text-[#1a365d]">Colori Telaio Disponibili</h4>
+                                <span class="text-xs font-semibold text-slate-500">Clicca su un campione per applicarlo al preventivo</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Effetto Legno -->
+                                <div class="space-y-2.5">
+                                    <h5 class="text-sm font-bold text-[#1a365d]">Effetto Legno (+15%)</h5>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <button type="button" onclick="selezionaColoreDaScheda('legno', 'ciliegio-scuro')" class="group text-center cursor-pointer">
+                                            <div class="w-full aspect-square rounded-xl border-2 border-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #9a3b1e 0%, #6e240e 100%);"></div>
+                                            <span class="block text-[11px] font-semibold text-slate-700 mt-1.5">Ciliegio scuro</span>
+                                        </button>
+                                        <button type="button" onclick="selezionaColoreDaScheda('legno', 'ciliegio-scurissimo')" class="group text-center cursor-pointer">
+                                            <div class="w-full aspect-square rounded-xl border-2 border-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #542013 0%, #2e1009 100%);"></div>
+                                            <span class="block text-[11px] font-semibold text-slate-700 mt-1.5">Ciliegio scurissimo</span>
+                                        </button>
+                                        <button type="button" onclick="selezionaColoreDaScheda('legno', 'renolit-ciliegio')" class="group text-center cursor-pointer">
+                                            <div class="w-full aspect-square rounded-xl border-2 border-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #a83c16 0%, #7c2d12 100%);"></div>
+                                            <span class="block text-[11px] font-semibold text-slate-700 mt-1.5">Renolit ciliegio</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Effetto Ossidato & Standard -->
+                                <div class="space-y-2.5">
+                                    <h5 class="text-sm font-bold text-[#1a365d]">Effetto Ossidato & Standard</h5>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <button type="button" onclick="selezionaColoreDaScheda('standard', 'ossidato-argento')" class="group text-center cursor-pointer">
+                                            <div class="w-full aspect-square rounded-xl border-2 border-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #cbd5e1 0%, #64748b 100%);"></div>
+                                            <span class="block text-[11px] font-semibold text-slate-700 mt-1.5">Argento</span>
+                                        </button>
+                                        <button type="button" onclick="selezionaColoreDaScheda('standard', 'ossidato-bronzo')" class="group text-center cursor-pointer">
+                                            <div class="w-full aspect-square rounded-xl border-2 border-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #78350f 0%, #451a03 100%);"></div>
+                                            <span class="block text-[11px] font-semibold text-slate-700 mt-1.5">Bronzo</span>
+                                        </button>
+                                        <button type="button" onclick="selezionaColoreDaScheda('standard', 'bianco-ral')" class="group text-center cursor-pointer">
+                                            <div class="w-full aspect-square rounded-xl border-2 border-slate-300 shadow-sm group-hover:scale-105 transition-transform" style="background: #f8fafc;"></div>
+                                            <span class="block text-[11px] font-semibold text-slate-700 mt-1.5">Bianco RAL</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Informazioni Tecniche & Conformità -->
+                        <div class="rounded-xl overflow-hidden border border-slate-200">
+                            <div class="bg-[#0f2a4a] text-white px-5 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+                                Informazioni Tecniche & Conformità Normativa
+                            </div>
+                            <div class="p-4 bg-white text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    Prodotto conforme alla direttiva europea <strong>2006/42/CE</strong>, regolamento <strong>UE 305:2011</strong> e norma <strong>UNI EN 13561:2015</strong>.
+                                </div>
+                                <a href="#calcolatore-prezzo-box" class="shrink-0 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1a365d] font-bold transition-all text-center">
+                                    Torna al Calcolatore ↑
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCCO D: ELENCO PRODOTTI SCELTI PRIMA DELL'INVIO PREVENTIVO -->
+                    <div id="riepilogo-preventivo" class="bg-white rounded-2xl p-6 sm:p-7 border-2 border-[#1a365d]/20 shadow-sm scroll-mt-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-[#1a365d] text-white flex items-center justify-center font-bold text-sm">📋</span>
+                                <div>
+                                    <h4 class="text-lg font-extrabold text-[#1a365d]">
+                                        Elenco Prodotti per il Preventivo (<span id="lista-preventivo-count">0</span>)
+                                    </h4>
+                                    <p class="text-xs text-slate-500">Controlla i serramenti configurati prima di inviare la richiesta</p>
+                                </div>
+                            </div>
+                            <button type="button" id="btn-svuota-lista" onclick="svuotaListaPreventivo()" class="hidden text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                                Svuota elenco
+                            </button>
+                        </div>
+
+                        <!-- Stato Vuoto -->
+                        <div id="lista-preventivo-vuota" class="py-8 text-center space-y-2">
+                            <p class="text-sm font-semibold text-slate-600">Nessun prodotto ancora inserito nell'elenco.</p>
+                            <p class="text-xs text-slate-400">Configura misure e colori qui sopra e clicca su <strong>"+ Aggiungi alla Lista Preventivo"</strong> per comporre il tuo preventivo multi-prodotto.</p>
+                        </div>
+
+                        <!-- Elenco Voci Inserite -->
+                        <div id="lista-preventivo-items" class="hidden divide-y divide-slate-100 my-2"></div>
+
+                        <!-- Riepilogo Totali & Pulsante Invio Richiesta -->
+                        <div id="lista-preventivo-footer" class="hidden pt-4 border-t border-slate-200 mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl">
+                            <div>
+                                <div class="text-xs font-semibold text-slate-500">Totale Complessivo Stimato (<span id="lista-totale-pezzi">0 pezzi</span>):</div>
+                                <div class="flex items-baseline gap-3 mt-0.5">
+                                    <span id="lista-totale-generale" class="text-2xl font-extrabold text-[#1a365d]">0 €</span>
+                                    <span id="lista-totale-bonus-badge" class="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">
+                                        Con Bonus 50%: <span id="lista-totale-bonus">0 €</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="procediAlModuloConLista()" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                                Conferma Elenco e Invia Richiesta →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. PERCHÉ SCEGLIERE SERRAMENTITALY (3 VALORI CHIAVE ESSENZIALI)
+         ========================================================================== -->
+    <section id="perche-noi" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-[#1a365d] tracking-tight">
+                    Perché scegliere SERRAMENTITALY
+                </h2>
+                <p class="text-slate-600 mt-2.5 text-base">
+                    Un unico interlocutore affidabile dal rilievo misure fino all'installazione certificata.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-2xs">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1a365d] flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-[#1a365d] mb-2">100% Produzione Italiana</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Serramenti realizzati su misura in Italia con profili certificati CE, ferramenta antieffrazione e garanzia fino a 10 anni.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-2xs">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1a365d] flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-[#1a365d] mb-2">Risparmio Energetico Reale</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Vetri basso-emissivi con gas Argon che abbassano i consumi di riscaldamento e climatizzazione fin dal primo giorno.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-2xs">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1a365d] flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-[#1a365d] mb-2">Posa Qualificata & Detrazioni</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Squadre di posatori interni certificati e gestione completa delle pratiche ENEA per gli incentivi fiscali vigenti.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. RICHIESTA PREVENTIVO & CONTATTI SHOWROOM
+         ========================================================================== -->
+    <section id="contatti" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Info Showroom -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block text-xs font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                        Contatti Diretti
+                    </span>
+                    <h2 class="text-3xl font-extrabold text-[#1a365d] tracking-tight">
+                        Richiedi un preventivo gratuito e senza impegno.
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Raccontaci il tuo progetto o indica le misure indicative delle tue finestre: un nostro tecnico ti risponderà entro 24 ore lavorative.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-[#1a365d] flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-[#1a365d]">Showroom Espositivo</h4>
+                                <p class="text-sm text-slate-600">Via dell'Artigianato 24, Italia</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-[#1a365d] flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-[#1a365d]">Telefono & WhatsApp</h4>
+                                <p class="text-sm text-slate-600">+39 02 1234 5678</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-[#1a365d] flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-[#1a365d]">Email Preventivi</h4>
+                                <p class="text-sm text-slate-600">info@serramentitaly.it</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modulo di Contatto -->
+                <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-2xs">
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nome" class="block text-xs font-semibold text-slate-700 mb-1.5">Nome e Cognome *</label>
+                                <input type="text" id="nome" name="nome" required placeholder="Mario Rossi"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20">
+                            </div>
+                            <div>
+                                <label for="telefono" class="block text-xs font-semibold text-slate-700 mb-1.5">Telefono *</label>
+                                <input type="tel" id="telefono" name="telefono" required placeholder="+39 333 1234567"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="mario.rossi@email.it"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20">
+                            </div>
+                            <div>
+                                <label for="prodotto" class="block text-xs font-semibold text-slate-700 mb-1.5">Prodotto di interesse</label>
+                                <select id="prodotto" name="prodotto"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20">
+                                    <option value="Finestre in PVC">Finestre in PVC</option>
+                                    <option value="Finestre in Alluminio Taglio Termico">Finestre in Alluminio Taglio Termico</option>
+                                    <option value="Finestre Legno-Alluminio">Finestre Legno-Alluminio</option>
+                                    <option value="Porte Finestre Scorrevoli">Porte Finestre Scorrevoli</option>
+                                    <option value="Zanzariere">Zanzariere</option>
+                                    <option value="Tapparelle / Sistemi Oscuranti">Tapparelle / Sistemi Oscuranti</option>
+                                    <option value="Fornitura Completa / Altro">Fornitura Completa / Altro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="messaggio" class="block text-xs font-semibold text-slate-700 mb-1.5">Dettagli richiesta o misure indicative</label>
+                            <textarea id="messaggio" name="messaggio" rows="4" placeholder="Es. Sostituzione di 4 finestre e 2 porte-finestre, città di installazione..."
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-[#1a365d] hover:bg-blue-800 text-white font-bold text-sm sm:text-base shadow-md transition-all cursor-pointer">
+                            Invia Richiesta di Preventivo
+                        </button>
+                    </form>
+
+                    <!-- Messaggio di conferma invio -->
+                    <div id="form-feedback" class="hidden text-center py-8 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#1a365d]">Richiesta inviata con successo!</h3>
+                        <p class="text-sm text-slate-600 max-w-md mx-auto">
+                            Grazie per aver contattato <strong>SERRAMENTITALY</strong>. Un nostro consulente ti ricontatterà al più presto.
+                        </p>
+                        <button type="button" onclick="resetModulo()" class="mt-2 inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer">
+                            Invia un'altra richiesta
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. FOOTER MINIMAL E ORDINATO
+         ========================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-lg font-extrabold tracking-tight text-white">
+                    SERRAMENT<span class="text-blue-400">ITALY</span>
+                </span>
+                <span class="text-slate-600">|</span>
+                <span class="text-xs text-slate-400">www.serramentitaly.it</span>
+            </div>
+
+            <div class="flex items-center gap-6 text-xs text-slate-400">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#catalogo" class="hover:text-white transition-colors">Catalogo</a>
+                <a href="#perche-noi" class="hover:text-white transition-colors">Qualità</a>
+                <a href="#contatti" class="hover:text-white transition-colors">Preventivo</a>
+            </div>
+
+            <p class="text-xs text-slate-500">
+                &copy; 2026 SERRAMENTITALY. Tutti i diritti riservati.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script Gestione Catalogo Prodotti, Calcolatore Misure/Prezzi e Modulo -->
+    <script>
+        // ==========================================================================
+        // GUIDA VOCALE AUTOMATICA DI BENVENUTO ALL'INGRESSO NEL SITO
+        // ==========================================================================
+        let audioAttivo = false;
+        let audioSilenziatoManualmente = false;
+        let guidaAudioElement = null;
+        let tentativoAvvioInCorso = false;
+
+        const TESTO_GUIDA_VOCALE = "Benvenuti su Serramentitaly, il punto di riferimento per finestre, porte e infissi su misura Made in Italy. Scegliendo una categoria dal catalogo qui sotto potrai aprire la scheda dedicata, esplorare i profili in PVC, alluminio a taglio termico, legno-alluminio e tutte le tipologie di zanzariere, personalizzare colori e misure in centimetri, calcolare subito il tuo preventivo e inviarci la richiesta senza impegno.";
+
+        function mostraBannerAutoplay(mostra) {
+            const banner = document.getElementById('audio-autoplay-banner');
+            if (!banner) return;
+            if (mostra && !audioSilenziatoManualmente && !audioAttivo) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function aggiornaStatoBottoneGuida(testo, attivo) {
+            const btnLabel = document.getElementById('audio-btn-label');
+            const statusDot = document.getElementById('audio-status-dot');
+
+            if (btnLabel) btnLabel.textContent = testo;
+            if (statusDot) {
+                statusDot.className = attivo
+                    ? 'flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse'
+                    : 'flex h-2 w-2 rounded-full bg-blue-600';
+            }
+        }
+
+        function avviaVoceBrowserFallback() {
+            if (!('speechSynthesis' in window)) return false;
+            try {
+                if (window.speechSynthesis.speaking) {
+                    audioAttivo = true;
+                    mostraBannerAutoplay(false);
+                    return true;
+                }
+
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(TESTO_GUIDA_VOCALE);
+                utterance.lang = 'it-IT';
+                utterance.volume = 1.0;
+                utterance.rate = 1.02;
+                utterance.pitch = 1.05;
+
+                const voices = window.speechSynthesis.getVoices();
+                const voceItaliana = voices.find(v =>
+                    v.lang.toLowerCase().includes('it') &&
+                    (v.name.includes('Elsa') || v.name.includes('Alice') || v.name.includes('Federica') || v.name.includes('Isabella') || v.name.includes('Google'))
+                ) || voices.find(v => v.lang.toLowerCase().includes('it'));
+
+                if (voceItaliana) utterance.voice = voceItaliana;
+
+                utterance.onstart = () => {
+                    audioAttivo = true;
+                    mostraBannerAutoplay(false);
+                    aggiornaStatoBottoneGuida('🎙️ Spiegazione Vocale in corso...', true);
+                };
+                utterance.onend = () => {
+                    audioAttivo = false;
+                    aggiornaStatoBottoneGuida('🔊 Riascolta Guida Vocale', false);
+                };
+                utterance.onerror = () => {
+                    audioAttivo = false;
+                    if (!audioSilenziatoManualmente) {
+                        mostraBannerAutoplay(true);
+                    }
+                    aggiornaStatoBottoneGuida('🔊 Ascolta Guida Vocale', false);
+                };
+
+                window.speechSynthesis.resume();
+                window.speechSynthesis.speak(utterance);
+
+                // Verifica reale dopo 180ms se il browser ha effettivamente avviato l'audio
+                setTimeout(() => {
+                    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+                        audioAttivo = true;
+                        mostraBannerAutoplay(false);
+                        aggiornaStatoBottoneGuida('🎙️ Spiegazione Vocale in corso...', true);
+                    } else if (!audioAttivo && !audioSilenziatoManualmente) {
+                        mostraBannerAutoplay(true);
+                    }
+                }, 180);
+
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function avviaAudioAutomatico(daToggleManuale = false) {
+            if (audioSilenziatoManualmente && !daToggleManuale) return;
+            if (audioAttivo && !daToggleManuale) return;
+
+            if (daToggleManuale && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                audioAttivo = false;
+            }
+
+            avviaVoceBrowserFallback();
+        }
+
+        function sbloccaEAvviaTuttoSubito() {
+            audioSilenziatoManualmente = false;
+            mostraBannerAutoplay(false);
+            avviaAudioAutomatico(true);
+        }
+
+        function fermaAudioSottofondo() {
+            if (guidaAudioElement) {
+                guidaAudioElement.pause();
+                guidaAudioElement.currentTime = 0;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            audioAttivo = false;
+            mostraBannerAutoplay(false);
+            aggiornaStatoBottoneGuida('🔊 Ascolta Guida Vocale', false);
+        }
+
+        function toggleAudioSottofondo() {
+            const staParlando = 'speechSynthesis' in window && window.speechSynthesis.speaking;
+            if (!audioAttivo && !staParlando) {
+                audioSilenziatoManualmente = false;
+                avviaAudioAutomatico(true);
+            } else {
+                audioSilenziatoManualmente = true;
+                fermaAudioSottofondo();
+            }
+        }
+
+        // 1. Esecuzione immediata all'ingresso nel sito (0ms, voci caricate, DOMContentLoaded e load)
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                if (!audioAttivo && !audioSilenziatoManualmente) {
+                    avviaAudioAutomatico(false);
+                }
+            };
+        }
+
+        avviaAudioAutomatico(false);
+        setTimeout(() => avviaAudioAutomatico(false), 50);
+        window.addEventListener('DOMContentLoaded', () => avviaAudioAutomatico(false));
+        window.addEventListener('load', () => {
+            avviaAudioAutomatico(false);
+            setTimeout(() => {
+                const staParlando = 'speechSynthesis' in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused;
+                if (!audioAttivo && !staParlando && !audioSilenziatoManualmente) {
+                    mostraBannerAutoplay(true);
+                }
+            }, 350);
+        });
+
+        // 2. Sblocco istantaneo al primo movimento/tocco/clic del visitatore sulla pagina
+        ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evento => {
+            document.addEventListener(evento, () => {
+                const staParlando = 'speechSynthesis' in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused;
+                if (!audioAttivo && !staParlando && !audioSilenziatoManualmente) {
+                    avviaAudioAutomatico(false);
+                }
+            }, { passive: true });
+        });
+
+        // ==========================================================================
+        // DATI CATALOGO PRODOTTI, COLORI & 30 TIPOLOGIE DI ZANZARIERE
+        // ==========================================================================
+        const PRODOTTI_CATALOGO = [
+            {
+                id: 'finestra-pvc',
+                nome: 'Finestra in PVC (1 o 2 Ante)',
+                categoria: 'Infissi',
+                prezzoMq: 320,
+                minMq: 1.0,
+                uw: '0,95 W/m²K',
+                db: 'fino a 44 dB',
+                desc: 'Profilo System S 9000 a 6 camere (82,5 mm) ad altissimo isolamento termo-acustico con tripla guarnizione e rinforzi in acciaio.'
+            },
+            {
+                id: 'finestra-alluminio',
+                nome: 'Finestra in Alluminio Taglio Termico',
+                categoria: 'Infissi',
+                prezzoMq: 352,
+                minMq: 1.0,
+                uw: '1,15 W/m²K',
+                db: 'fino a 42 dB',
+                desc: 'Profilo minimale in alluminio a taglio termico ad alta resistenza meccanica, ideale per grandi superfici vetrate e design moderno.'
+            },
+            {
+                id: 'finestra-legno-alluminio',
+                nome: 'Finestra Legno-Alluminio',
+                categoria: 'Infissi',
+                prezzoMq: 540,
+                minMq: 1.0,
+                uw: '0,88 W/m²K',
+                db: 'fino a 46 dB',
+                desc: 'Il calore naturale del vero legno massello all’interno unito alla protezione totale dell’alluminio all’esterno senza manutenzione.'
+            },
+            {
+                id: 'scorrevole-alzante',
+                nome: 'Porta Finestra Scorrevole Alzante',
+                categoria: 'Grandi Vetrate',
+                prezzoMq: 620,
+                minMq: 1.5,
+                uw: '1,05 W/m²K',
+                db: 'fino a 43 dB',
+                desc: 'Scorrimento fluido e silenzioso con soglia ribassata per collegare living, terrazzi e giardini in totale luminosità.'
+            },
+            {
+                id: 'zanzariere',
+                nome: 'Zanzariere su Misura (30 Modelli)',
+                categoria: 'Protezione Insetti',
+                prezzoMq: 85,
+                minMq: 1.0,
+                uw: 'Rete Certificata',
+                db: 'UNI EN 13561',
+                desc: 'Gamma completa di 30 tipologie: ad incasso, plissettate senza barriere a pavimento, a molla, catena, carrarmato e motorizzate.'
+            },
+            {
+                id: 'tapparelle-oscuranti',
+                nome: 'Tapparelle & Sistemi Oscuranti',
+                categoria: 'Oscuranti',
+                prezzoMq: 135,
+                minMq: 1.0,
+                uw: 'Coibentata',
+                db: 'Alta Densità',
+                desc: 'Avvolgibili in alluminio coibentato ad alta densità o acciaio antieffrazione, disponibili anche con motorizzazione smart.'
+            }
+        ];
+
+        const COLORI_PROFILO = {
+            standard: [
+                { id: 'bianco-ral', nome: 'Bianco RAL 9010', hex: '#f8fafc', bordo: '#cbd5e1', extra: 0 },
+                { id: 'ral-9001', nome: 'Avorio RAL 9001', hex: '#e5ddd3', bordo: '#cbd5e1', extra: 0 },
+                { id: 'ral-1013', nome: 'Perla RAL 1013', hex: '#d8cfc0', bordo: '#cbd5e1', extra: 0 },
+                { id: 'antracite-7016', nome: 'Antracite RAL 7016', hex: '#334155', bordo: '#1e293b', extra: 0.05 },
+                { id: 'nero-opaco', nome: 'Nero Opaco RAL 9005', hex: '#0f172a', bordo: '#020617', extra: 0.05 },
+                { id: 'ral-8017', nome: 'Testa di Moro 8017', hex: '#2e1a16', bordo: '#1c0f0d', extra: 0.05 },
+                { id: 'tdm-verniciato', nome: 'TDM Verniciato', hex: '#231712', bordo: '#140c09', extra: 0.05 },
+                { id: 'ral-6005', nome: 'Verde Muschio 6005', hex: '#112a1e', bordo: '#091710', extra: 0.05 },
+                { id: 'verde-raffaello', nome: 'Verde Raffaello', hex: '#0f2419', bordo: '#091710', extra: 0.08 },
+                { id: 'marrone-raffaello', nome: 'Marrone Raffaello', hex: '#2b1812', bordo: '#1a0e0a', extra: 0.08 },
+                { id: 'rame-martellato', nome: 'Rame Martellato', hex: '#3d1d14', bordo: '#26110b', extra: 0.08 },
+                { id: 'grigio-raffaello', nome: 'Grigio Raffaello', hex: '#27272a', bordo: '#18181b', extra: 0.08 },
+                { id: 'ossidato-argento', nome: 'Ossidato Argento', hex: '#94a3b8', bordo: '#64748b', extra: 0.05 },
+                { id: 'ossidato-bronzo', nome: 'Ossidato Bronzo', hex: '#523b28', bordo: '#382618', extra: 0.05 }
+            ],
+            legno: [
+                { id: 'noce-medio', nome: 'Noce Medio', hex: '#4a2511', bordo: '#2b1408', extra: 0.15 },
+                { id: 'douglas', nome: 'Douglas 335/8', hex: '#b45309', bordo: '#92400e', extra: 0.15 },
+                { id: 'noce-renolit', nome: 'Noce Renolit', hex: '#592c13', bordo: '#381908', extra: 0.15 },
+                { id: 'ciliegio-scuro', nome: 'Ciliegio 317/80 R', hex: '#8c3719', bordo: '#63220c', extra: 0.15 },
+                { id: 'ciliegio-321', nome: 'Ciliegio 321/79', hex: '#7c2d12', bordo: '#581c08', extra: 0.15 },
+                { id: 'renolit-ciliegio', nome: 'Ciliegio Renolit', hex: '#9a3412', bordo: '#6c220a', extra: 0.15 },
+                { id: 'noce-102', nome: 'Noce 102/70 R', hex: '#3b1e10', bordo: '#1f0e06', extra: 0.15 },
+                { id: 'ciliegio-scurissimo', nome: 'Ciliegio 317/70 R', hex: '#471c10', bordo: '#240b05', extra: 0.15 }
+            ]
+        };
+
+        const COLORI_ACCESSORI = [
+            { id: 'cromo-satinato', nome: 'Cromo Satinato', hex: '#cbd5e1', extra: 0 },
+            { id: 'bianco-acc', nome: 'Bianco', hex: '#f8fafc', extra: 0 },
+            { id: 'nero-opaco-acc', nome: 'Nero Opaco', hex: '#1e293b', extra: 15 },
+            { id: 'bronzo-acc', nome: 'Bronzo / Ottone', hex: '#92400e', extra: 15 }
+        ];
+
+        const TIPI_ZANZARIERA = [
+            { id: 'incasso-78', codice: 'INCASSO 78', nome: 'Zanzariera ad incasso a molla o a catena', famiglia: 'incasso', prezzoMq: 85, desc: 'È una zanzariera ad incasso integrabile direttamente nel telaio o monoblocco con comando a molla o a catena.', badge: 'INCASSO 78 MM', badgeSub: 'Scomparsa totale nel muratura/telaio • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'plisse', codice: 'PLISSÈ', nome: 'Zanzariera plissettata senza barriere a pavimento', famiglia: 'plissettate', prezzoMq: 95, desc: 'Plissè è una zanzariera con rete plissettata e comando frizionato. Facile da montare e smontare, è una zanzariera senza barriere a pavimento.', badge: 'BARRIER-FREE', badgeSub: 'Senza guida a pavimento (ingombro 22 mm) • UNI EN 13561:2015', icona: 'plisse' },
+            { id: 'gioconda-laterale', codice: 'GIOCONDA LATERALE', nome: 'Zanzariera a raccolta laterale con rete plissettata', famiglia: 'plissettate', prezzoMq: 98, desc: 'Una zanzariera con rete plissettata con scorrimento laterale e comando frizionato, ideale per porte-finestre ad alto passaggio.', badge: 'INGOMBRO 22 MM', badgeSub: 'Guida ribassata 7 mm antipolvere • UNI EN 13561:2015', icona: 'plisse' },
+            { id: 'gioconda-reversibile', codice: 'GIOCONDA LATERALE REVERSIBILE', nome: 'Zanzariera a rete plissettata reversibile', famiglia: 'plissettate', prezzoMq: 102, desc: 'È una zanzariera con rete plissettata con scorrimento laterale reversibile, caratterizzata cioè da due profili maniglia apribili da entrambi i lati.', badge: 'DOPPIA APERTURA', badgeSub: 'Scorrimento reversibile destra/sinistra • UNI EN 13561:2015', icona: 'plisse' },
+            { id: 'gioconda-frizionata', codice: 'GIOCONDA FRIZIONATA', nome: 'Zanzariera plissettata a scorrimento verticale frizionato', famiglia: 'plissettate', prezzoMq: 92, desc: 'Gioconda frizionata è una zanzariera con rete plissettata con scorrimento verticale e comando frizionato per finestre.', badge: 'VERTICALE FRIZIONATA', badgeSub: 'Arresto in qualsiasi posizione • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'evotwin', codice: 'EVOTWIN', nome: 'Zanzariera a carrarmato senza guida inferiore', famiglia: 'plissettate', prezzoMq: 115, desc: 'Una zanzariera con carrarmato senza guida a terra e ad avvolgimento laterale, realizzabile a un’anta o a due ante con chiusura centrale.', badge: 'CARRARMATO FREE', badgeSub: 'Zero profilo a pavimento • UNI EN 13561:2015', icona: 'carrarmato' },
+            { id: 'miniscenica-pro', codice: 'MINISCENICA PRO', nome: 'Zanzariera a scorrimento laterale senza binario inferiore', famiglia: 'plissettate', prezzoMq: 118, desc: 'Una zanzariera a scorrimento laterale senza binario inferiore con rete tesa antivento, realizzabile a un’anta o a due ante.', badge: 'SENZA BINARIO', badgeSub: 'Rete liscia antivento • UNI EN 13561:2015', icona: 'carrarmato' },
+            { id: 'molla-verticale', codice: 'MOLLA', nome: 'Zanzariera a scorrimento verticale a molla', famiglia: 'molla-catena', prezzoMq: 65, desc: 'Zanzariera a rullo orizzontale con scorrimento verticale e rallentatore, ideale per montaggio su finestre e balconi.', badge: 'CLASSICA A MOLLA', badgeSub: 'Cassonetto 45/50 mm con spazzolino • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'raccolta-laterale-molla', codice: 'RACCOLTA LATERALE', nome: 'Zanzariera a molla a scorrimento laterale', famiglia: 'molla-catena', prezzoMq: 72, desc: 'Zanzariera laterale a molla, con rullo verticale a scorrimento laterale ideale per montaggio su balconi e finestre.', badge: 'RULLO LATERALE', badgeSub: 'Chiusura magnetica o a cricchetto • UNI EN 13561:2015', icona: 'laterale' },
+            { id: 'catena-verticale', codice: 'CATENA', nome: 'Zanzariera a scorrimento verticale con comando a catena', famiglia: 'molla-catena', prezzoMq: 78, desc: 'Una zanzariera a rullo orizzontale con scorrimento verticale e cassonetto tondo in alluminio che misura 50 mm di ingombro.', badge: 'COMANDO CATENA', badgeSub: 'Azionamento comodo senza chinarsi • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'molla-catena', codice: 'MOLLA CATENA', nome: 'Zanzariera verticale a molla con comando a catena', famiglia: 'molla-catena', prezzoMq: 82, desc: 'È una zanzariera a molla a scorrimento verticale con cassonetto da 50 mm, azionata con comando a catena con chiusura magnetica.', badge: 'AGGANCIO MAGNETICO', badgeSub: 'Chiusura magnetica + sicurezza bimbi • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'delta-40-verticale', codice: 'DELTA 40 VERTICALE', nome: 'Zanzariera a molla con cassonetto da 40mm', famiglia: 'molla-catena', prezzoMq: 68, desc: 'È una zanzariera a molla a scorrimento verticale, cassonetto arrotondato da 40 mm ideale per spazi ridotti.', badge: 'CASSONETTO 40 MM', badgeSub: 'Ingombro compatto • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'delta-40-laterale', codice: 'DELTA 40 LATERALE', nome: 'Zanzariera a scorrimento orizzontale fai da te', famiglia: 'molla-catena', prezzoMq: 74, desc: 'È una zanzariera ad avvolgimento laterale con cassonetto 40 mm, particolarmente indicata per porta-finestra.', badge: 'LATERALE 40 MM', badgeSub: 'Guida inferiore ribassata • UNI EN 13561:2015', icona: 'laterale' },
+            { id: 'delta-40-barre', codice: 'DELTA 40 A BARRE', nome: 'Zanzariera fai da te in kit', famiglia: 'molla-catena', prezzoMq: 62, desc: 'Una zanzariera con cassonetto arrotondato di 40mm di ingombro fornita in barre riducibili su misura.', badge: 'KIT RIDUCIBILE', badgeSub: 'Cassonetto arrotondato 40 mm • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'delta-32-verticale', codice: 'DELTA 32 VERTICALE', nome: 'Zanzariera a molla verticale cassonetto da 32 mm', famiglia: 'molla-catena', prezzoMq: 66, desc: 'Zanzariera ad avvolgimento a molla e scorrimento verticale con cassonetto arrotondato di soli 32 mm di ingombro.', badge: 'ULTRA COMPATTA 32 MM', badgeSub: 'Ideale per persiane vicine • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'delta-32-laterale', codice: 'DELTA 32 LATERALE', nome: 'Zanzariera a molla laterale cassonetto da 32 mm', famiglia: 'molla-catena', prezzoMq: 70, desc: 'Zanzariera ad avvolgimento a molla a scorrimento orizzontale con cassonetto compatto da 32 mm di ingombro.', badge: 'LATERALE 32 MM', badgeSub: 'Guide con spazzolino antivento • UNI EN 13561:2015', icona: 'laterale' },
+            { id: 'incasso-laterale-50', codice: 'INCASSO LATERALE 50', nome: 'Zanzariera ad incasso laterale', famiglia: 'incasso', prezzoMq: 94, desc: 'È una zanzariera ad avvolgimento a molla con scorrimento orizzontale e chiusura magnetica ad incasso da 50 mm.', badge: 'INCASSO 50 MM', badgeSub: 'Realizzabile a 1 o 2 ante • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'incasso-50-v12', codice: 'INCASSO 50 (VERSIONI 1 E 2)', nome: 'Zanzariera ad incasso a scorrimento verticale per infissi in legno', famiglia: 'incasso', prezzoMq: 88, desc: 'È una zanzariera ad incasso con cassonetto da 50 mm e scorrimento verticale studiata per infissi in legno.', badge: 'PER INFISSI LEGNO', badgeSub: 'Cassonetto scomparsa 50 mm • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'incasso-50-catena', codice: 'INCASSO 50 A CATENA', nome: 'Zanzariera ad incasso per infissi in legno a catena', famiglia: 'incasso', prezzoMq: 92, desc: 'È una zanzariera ad incasso con cassonetto da 50 mm e scorrimento verticale con comodo comando a catena.', badge: 'INCASSO + CATENA', badgeSub: 'Per infissi in legno • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'incassata-80-tapparella', codice: 'INCASSATA 80 TAPPARELLA', nome: 'Sistema guida tapparella + zanzariera', famiglia: 'incasso', prezzoMq: 110, desc: 'Incassata 80 è un sistema integrato che prevede l’utilizzo di una guida unica per tapparella e zanzariera.', badge: 'GUIDA DOPPIA 80', badgeSub: 'Tapparella + Zanzariera integrate • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'incassata-120-persiana', codice: 'INCASSATA 120 PERSIANA', nome: 'Sistema guida persiana + zanzariera', famiglia: 'incasso', prezzoMq: 115, desc: 'Sistema ad incasso per vani con persiana esterna in cui è possibile integrare perfettamente la zanzariera.', badge: 'SISTEMA PERSIANA', badgeSub: 'Integrazione totale nel vano • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'incassata-45-verticale', codice: 'INCASSATA 45 VERTICALE', nome: 'Zanzariera ad incasso con avvolgimento verticale', famiglia: 'incasso', prezzoMq: 86, desc: 'Una zanzariera ad incasso ad avvolgimento verticale con cassonetto da 45 mm ispezionabile.', badge: 'INCASSO 45 MM', badgeSub: 'Ispezionabile frontale • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'incassata-45-laterale', codice: 'INCASSATA 45 LATERALE', nome: 'Zanzariera ad incasso con avvolgimento laterale', famiglia: 'incasso', prezzoMq: 92, desc: 'Incassata 45 laterale è una zanzariera ad incasso ad avvolgimento laterale con guida ribassata.', badge: 'INCASSO LATERALE 45', badgeSub: 'Scorrimento fluido • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'alto-block', codice: 'ALTO BLOCK', nome: 'Zanzariera ad incasso con maniglia clic-clac', famiglia: 'incasso', prezzoMq: 96, desc: 'Alto Block è una zanzariera ad incasso ad avvolgimento verticale dotata di pratico sgancio rapido clic-clac.', badge: 'SGANCIO CLIC-CLAC', badgeSub: 'Apertura con un solo tocco • UNI EN 13561:2015', icona: 'incasso' },
+            { id: 'big-80-100', codice: 'BIG 80/100', nome: 'Zanzariera verticale per grandi dimensioni', famiglia: 'speciali', prezzoMq: 125, desc: 'Zanzariera verticale rinforzata (anche oscurante o filtrante) progettata per coprire luci architettoniche molto ampie.', badge: 'GRANDI LUCI', badgeSub: 'Cassonetto 80 o 100 mm • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'big-quadra', codice: 'BIG 80/100/130 QUADRA', nome: 'Zanzariera verticale grandi dimensioni cassonetto quadro', famiglia: 'speciali', prezzoMq: 132, desc: 'Big 80-100-130 quadra è una zanzariera con avvolgimento verticale da utilizzare per superfici di grandi dimensioni.', badge: 'CASSONETTO QUADRO', badgeSub: 'Fino a 130 mm per maxi vetrate • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'big-65', codice: 'BIG 65', nome: 'Zanzariera verticale con comando ad argano o motore', famiglia: 'speciali', prezzoMq: 145, desc: 'Big 65 è una zanzariera con avvolgimento verticale motorizzabile o con argano, ideale per grandi porte e finestre.', badge: 'ARGANO O MOTORE', badgeSub: 'Automazione disponibile • UNI EN 13561:2015', icona: 'verticale' },
+            { id: 'battente', codice: 'BATTENTE', nome: 'Zanzariera con porta a battente', famiglia: 'speciali', prezzoMq: 105, desc: 'Zanzariera battente per porta finestra con chiusura magnetica e traverso centrale, ideale per balconi, patii e verande.', badge: 'PORTA A BATTENTE', badgeSub: 'Chiusura magnetica perimetrale • UNI EN 13561:2015', icona: 'battente' },
+            { id: 'pannelli-scorrevoli', codice: 'SCORREVOLE E SALISCENDI', nome: 'Zanzariera a pannelli scorrevoli', famiglia: 'speciali', prezzoMq: 98, desc: 'Zanzariera scorrevole ideale per montaggio su balconi con ingombro di 33 mm e pannelli su guida a due binari.', badge: 'PANNELLI 33 MM', badgeSub: 'Guida a 2 o 3 binari • UNI EN 13561:2015', icona: 'scorrevoli' },
+            { id: 'telaio-fisso', codice: 'FISSA', nome: 'Zanzariera a telaio fisso per zone ventilate', famiglia: 'speciali', prezzoMq: 58, desc: 'È una zanzariera a schermo fisso perimetrale, ideale per finestre secondarie, bocche di lupo e zone molto ventilate.', badge: 'TELAIO FISSO', badgeSub: 'Massima tenuta al vento • UNI EN 13561:2015', icona: 'fissa' }
+        ];
+
+        // ==========================================================================
+        // STATO APPLICAZIONE & RIFERIMENTI DOM
+        // ==========================================================================
+        let prodottoSelezionatoId = 'finestra-pvc';
+        let categoriaColoreAttiva = 'standard';
+        let coloreProfiloId = 'bianco-ral';
+        let coloreAccessoriId = 'cromo-satinato';
+        let zanzarieraSelezionataId = 'incasso-78';
+        let filtroZanzarieraAttivo = 'tutte';
+        let vistaZanzarieraCorrente = 'front';
+        let listaPreventivo = [];
+
+        const sidebarGrid = document.getElementById('product-sidebar-grid');
+        const inputW = document.getElementById('calc-width');
+        const sliderW = document.getElementById('calc-width-slider');
+        const inputH = document.getElementById('calc-height');
+        const sliderH = document.getElementById('calc-height-slider');
+        const selectAnte = document.getElementById('calc-ante');
+        const selectVetro = document.getElementById('calc-vetro');
+        const inputQty = document.getElementById('calc-qty');
+
+        function formatEuro(val) {
+            return Math.round(val).toLocaleString('it-IT') + ' €';
+        }
+
+        function getProdottoCorrente() {
+            return PRODOTTI_CATALOGO.find(p => p.id === prodottoSelezionatoId) || PRODOTTI_CATALOGO[0];
+        }
+
+        function getZanzarieraCorrente() {
+            return TIPI_ZANZARIERA.find(z => z.id === zanzarieraSelezionataId) || TIPI_ZANZARIERA[0];
+        }
+
+        function getColoreProfiloCorrente() {
+            const lista = COLORI_PROFILO[categoriaColoreAttiva] || COLORI_PROFILO.standard;
+            return lista.find(c => c.id === coloreProfiloId) || lista[0];
+        }
+
+        function getColoreAccessoriCorrente() {
+            return COLORI_ACCESSORI.find(a => a.id === coloreAccessoriId) || COLORI_ACCESSORI[0];
+        }
+
+        // ==========================================================================
+        // RENDER CATALOGO PRINCIPALE (6 CATEGORIE) E NAVIGAZIONE PAGINA DEDICATA
+        // ==========================================================================
+        function renderSidebar() {
+            if (!sidebarGrid) return;
+            sidebarGrid.innerHTML = PRODOTTI_CATALOGO.map((prod, idx) => `
+                <button type="button" onclick="selezionaProdottoCatalogo('${prod.id}')"
+                    class="product-card text-left bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-400 flex items-center justify-between gap-4 cursor-pointer group">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-[#1a365d] text-[#1a365d] group-hover:text-white font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <div>
+                            <div class="text-base font-extrabold text-[#1a365d] group-hover:text-blue-700 transition-colors">
+                                ${prod.nome}
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">
+                                ${prod.categoria} • <strong class="text-[#1a365d]">da ${prod.prezzoMq} €/m²</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-100 group-hover:bg-[#1a365d] text-[#1a365d] group-hover:text-white text-xs font-bold transition-colors">
+                        Apri →
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        function mostraCalcolatoreEComparatore(mostra) {
+            const calcBox = document.getElementById('calcolatore-prezzo-box');
+            const compBox = document.getElementById('comparatore-diretto-box');
+            if (calcBox) {
+                if (mostra) calcBox.classList.remove('hidden');
+                else calcBox.classList.add('hidden');
+            }
+            if (compBox) {
+                if (mostra) compBox.classList.remove('hidden');
+                else compBox.classList.add('hidden');
+            }
+        }
+
+        function selezionaProdottoCatalogo(id) {
+            prodottoSelezionatoId = id;
+            const prod = getProdottoCorrente();
+
+            document.getElementById('vista-catalogo-principale').classList.add('hidden');
+            document.getElementById('vista-prodotto-dedicata').classList.remove('hidden');
+            document.getElementById('breadcrumb-prodotto-attivo').textContent = prod.nome;
+
+            const bloccoStandard = document.getElementById('blocco-scheda-standard-prodotto');
+            const vetrinaZanz = document.getElementById('vetrina-catalogo-zanzariere');
+            const dettaglioZanz = document.getElementById('scheda-dettaglio-zanzariera-wrapper');
+            const schedaPvcS9000 = document.getElementById('scheda-tecnica-pvc-s9000');
+
+            if (id === 'zanzariere') {
+                // Nell'interfaccia generale del catalogo zanzariere nascondiamo calcolatore e comparatore
+                mostraCalcolatoreEComparatore(false);
+                bloccoStandard.classList.add('hidden');
+                dettaglioZanz.classList.add('hidden');
+                vetrinaZanz.classList.remove('hidden');
+                renderTipiZanzariera();
+            } else {
+                mostraCalcolatoreEComparatore(true);
+                vetrinaZanz.classList.add('hidden');
+                dettaglioZanz.classList.add('hidden');
+                bloccoStandard.classList.remove('hidden');
+
+                if (id === 'finestra-pvc') {
+                    schedaPvcS9000.classList.remove('hidden');
+                } else {
+                    schedaPvcS9000.classList.add('hidden');
+                }
+            }
+
+            // Aggiorna select nel modulo contatti
+            const selectModulo = document.getElementById('prodotto');
+            if (selectModulo) {
+                for (let opt of selectModulo.options) {
+                    if (opt.value.toLowerCase().includes(prod.nome.split(' ')[0].toLowerCase())) {
+                        selectModulo.value = opt.value;
+                        break;
+                    }
+                }
+            }
+
+            aggiornaInterfacciaEPrezzi();
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function tornaAlCatalogo() {
+            document.getElementById('vista-prodotto-dedicata').classList.add('hidden');
+            document.getElementById('vista-catalogo-principale').classList.remove('hidden');
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function mostraInfoHotspotPvc(num) {
+            const box = document.getElementById('pvc-hotspot-detail');
+            if (!box) return;
+            const info = {
+                1: {
+                    titolo: '1. Alloggiamento Vetro Triplo fino a 52/54 mm',
+                    testo: 'Sede vetrata maggiorata con incollaggio statico STV® e canalina calda ad alte prestazioni per abbattere la dispersione termica fino a Uw 0,73 W/m²K.'
+                },
+                2: {
+                    titolo: '2. Rinforzo Strutturale in Acciaio Zincato',
+                    testo: 'Camere principali con profili in acciaio di grande spessore per garantire portata elevata, anti-effrazione e stabilità anche su grandi portefinestre.'
+                },
+                3: {
+                    titolo: '3. Sistema a 6 Camere & Tripla Guarnizione',
+                    testo: 'Profondità costruttiva da 82,5 mm con 6 camere interne e guarnizione mediana continua contro pioggia battente, spifferi e rumori esterni fino a 46 dB.'
+                }
+            }[num];
+            if (info) {
+                box.innerHTML = `
+                    <div class="font-extrabold text-[#0284c7] mb-1">${info.titolo}</div>
+                    <p class="text-[11px] text-slate-700 leading-relaxed">${info.testo}</p>
+                `;
+            }
+        }
+
+        // ==========================================================================
+        // COLORI PROFILO & ACCESSORI
+        // ==========================================================================
+        function impostaCategoriaColore(cat) {
+            categoriaColoreAttiva = cat;
+            const btnStd = document.getElementById('btn-cat-standard');
+            const btnLegno = document.getElementById('btn-cat-legno');
+            const btnCompStd = document.getElementById('btn-comp-cat-standard');
+            const btnCompLegno = document.getElementById('btn-comp-cat-legno');
+
+            if (cat === 'standard') {
+                if (btnStd) btnStd.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#1a365d] text-white transition-all cursor-pointer';
+                if (btnLegno) btnLegno.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-[#1a365d] transition-all cursor-pointer';
+                if (btnCompStd) btnCompStd.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1a365d] text-white transition-all cursor-pointer';
+                if (btnCompLegno) btnCompLegno.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#1a365d] transition-all cursor-pointer';
+                coloreProfiloId = COLORI_PROFILO.standard[0].id;
+            } else {
+                if (btnLegno) btnLegno.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#1a365d] text-white transition-all cursor-pointer';
+                if (btnStd) btnStd.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-[#1a365d] transition-all cursor-pointer';
+                if (btnCompLegno) btnCompLegno.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1a365d] text-white transition-all cursor-pointer';
+                if (btnCompStd) btnCompStd.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#1a365d] transition-all cursor-pointer';
+                coloreProfiloId = COLORI_PROFILO.legno[0].id;
+            }
+            renderSelettoriColori();
+            aggiornaInterfacciaEPrezzi();
+        }
+
+        function selezionaColoreProfilo(id) {
+            coloreProfiloId = id;
+            renderSelettoriColori();
+            aggiornaInterfacciaEPrezzi();
+        }
+
+        function selezionaColoreDaScheda(cat, id) {
+            categoriaColoreAttiva = cat;
+            coloreProfiloId = id;
+            impostaCategoriaColore(cat);
+            coloreProfiloId = id;
+            renderSelettoriColori();
+            aggiornaInterfacciaEPrezzi();
+            const calcBox = document.getElementById('calcolatore-prezzo-box');
+            if (calcBox) calcBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function selezionaColoreAccessori(id) {
+            coloreAccessoriId = id;
+            renderSelettoriColori();
+            aggiornaInterfacciaEPrezzi();
+        }
+
+        function renderSelettoriColori() {
+            const containerProf = document.getElementById('swatches-profilo');
+            const containerAcc = document.getElementById('swatches-accessori');
+            if (containerProf) {
+                const lista = COLORI_PROFILO[categoriaColoreAttiva] || COLORI_PROFILO.standard;
+                containerProf.innerHTML = lista.map(col => {
+                    const attivo = col.id === coloreProfiloId;
+                    return `
+                        <button type="button" onclick="selezionaColoreProfilo('${col.id}')"
+                            class="flex items-center gap-2 p-1.5 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${attivo ? 'bg-white border-[#1a365d] font-bold text-[#1a365d] shadow-2xs' : 'bg-white/60 border-slate-200 text-slate-600 hover:bg-white'}">
+                            <span class="w-4 h-4 rounded-full shrink-0 border" style="background:${col.hex}; border-color:${col.bordo};"></span>
+                            <span class="truncate">${col.nome}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+            if (containerAcc) {
+                const accCorr = getColoreAccessoriCorrente();
+                const labelAcc = document.getElementById('label-colore-accessori');
+                if (labelAcc) {
+                    labelAcc.textContent = `${accCorr.nome} (${accCorr.extra > 0 ? '+' + accCorr.extra + ' €' : 'Incluso'})`;
+                }
+                containerAcc.innerHTML = COLORI_ACCESSORI.map(acc => {
+                    const attivo = acc.id === coloreAccessoriId;
+                    return `
+                        <button type="button" onclick="selezionaColoreAccessori('${acc.id}')"
+                            class="flex items-center gap-2 p-1.5 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${attivo ? 'bg-white border-[#1a365d] font-bold text-[#1a365d] shadow-2xs' : 'bg-white/60 border-slate-200 text-slate-600 hover:bg-white'}">
+                            <span class="w-4 h-4 rounded-full shrink-0 border border-slate-300" style="background:${acc.hex};"></span>
+                            <span class="truncate">${acc.nome}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ==========================================================================
+        // VETRINA & SCHEDA TECNICA DETTAGLIATA ZANZARIERE (30 TIPOLOGIE)
+        // ==========================================================================
+        function getSvgZanzariera(tipoIcona, colHex = '#f8fafc') {
+            const strokeTelaio = colHex === '#f8fafc' ? '#94a3b8' : '#1e293b';
+            if (tipoIcona === 'incasso') {
+                return `<svg viewBox="0 0 140 160" class="w-36 h-40">
+                    <polygon points="35,28 70,12 70,125 35,142" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2"/>
+                    <polygon points="75,10 112,24 112,148 75,134" fill="${colHex}" stroke="${strokeTelaio}" stroke-width="2"/>
+                    <circle cx="93" cy="36" r="11" fill="#334155"/>
+                    <circle cx="93" cy="36" r="5" fill="#64748b"/>
+                    <line x1="93" y1="47" x2="93" y2="128" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (tipoIcona === 'carrarmato') {
+                return `<svg viewBox="0 0 140 160" class="w-36 h-40">
+                    <rect x="28" y="16" width="84" height="128" fill="none" stroke="${strokeTelaio}" stroke-width="5"/>
+                    <rect x="33" y="21" width="42" height="118" fill="#e2e8f0" opacity="0.75"/>
+                    <line x1="75" y1="21" x2="75" y2="139" stroke="#1e293b" stroke-width="4"/>
+                    <rect x="33" y="135" width="42" height="6" fill="#0f172a"/>
+                </svg>`;
+            }
+            if (tipoIcona === 'verticale') {
+                return `<svg viewBox="0 0 140 160" class="w-36 h-40">
+                    <rect x="30" y="16" width="80" height="128" fill="none" stroke="${strokeTelaio}" stroke-width="4"/>
+                    <rect x="28" y="14" width="84" height="12" rx="3" fill="${colHex}" stroke="${strokeTelaio}" stroke-width="2"/>
+                    <rect x="34" y="26" width="72" height="72" fill="#cbd5e1" opacity="0.65"/>
+                    <rect x="32" y="95" width="76" height="6" fill="#1e293b"/>
+                </svg>`;
+            }
+            if (tipoIcona === 'battente' || tipoIcona === 'scorrevoli' || tipoIcona === 'fissa') {
+                return `<svg viewBox="0 0 140 160" class="w-36 h-40">
+                    <rect x="26" y="14" width="88" height="132" fill="none" stroke="${strokeTelaio}" stroke-width="4.5"/>
+                    <rect x="31" y="19" width="78" height="122" fill="#e2e8f0" opacity="0.6"/>
+                    <line x1="31" y1="80" x2="109" y2="80" stroke="${strokeTelaio}" stroke-width="3.5"/>
+                    <line x1="70" y1="19" x2="70" y2="141" stroke="${strokeTelaio}" stroke-width="2.5"/>
+                </svg>`;
+            }
+            // Default: Plissettata / Laterale
+            return `<svg viewBox="0 0 140 160" class="w-36 h-40">
+                <rect x="26" y="14" width="88" height="132" fill="none" stroke="${strokeTelaio}" stroke-width="4.5"/>
+                <rect x="31" y="19" width="44" height="122" fill="#cbd5e1" opacity="0.7"/>
+                <line x1="40" y1="19" x2="40" y2="141" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="50" y1="19" x2="50" y2="141" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="60" y1="19" x2="60" y2="141" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="31" y1="58" x2="75" y2="58" stroke="#475569" stroke-width="1.2"/>
+                <line x1="31" y1="102" x2="75" y2="102" stroke="#475569" stroke-width="1.2"/>
+                <rect x="73" y="19" width="5" height="122" fill="#1e293b"/>
+            </svg>`;
+        }
+
+        function filtraVetrinaZanzariere(famiglia) {
+            filtroZanzarieraAttivo = famiglia;
+            ['tutte', 'plissettate', 'molla-catena', 'incasso', 'speciali'].forEach(f => {
+                const btn = document.getElementById('filtro-zanz-' + f);
+                if (btn) {
+                    btn.className = f === famiglia
+                        ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1a365d] text-white cursor-pointer transition-all'
+                        : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 cursor-pointer transition-all';
+                }
+            });
+            renderTipiZanzariera();
+        }
+
+        function renderTipiZanzariera() {
+            const grid = document.getElementById('grid-vetrina-zanzariere');
+            if (!grid) return;
+            const filtrate = filtroZanzarieraAttivo === 'tutte'
+                ? TIPI_ZANZARIERA
+                : TIPI_ZANZARIERA.filter(z => z.famiglia === filtroZanzarieraAttivo);
+
+            grid.innerHTML = filtrate.map(z => `
+                <div onclick="apriDettaglioZanzariera('${z.id}')"
+                    class="product-card bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-400 flex flex-col justify-between text-center cursor-pointer group">
+                    <div>
+                        <div class="bg-slate-50/80 rounded-xl p-4 flex items-center justify-center mb-4">
+                            ${getSvgZanzariera(z.icona)}
+                        </div>
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            ${z.codice}
+                        </span>
+                        <h4 class="text-base font-extrabold text-[#1a365d] mt-1 group-hover:text-blue-700 transition-colors">
+                            ${z.nome}
+                        </h4>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                            ${z.desc}
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm font-extrabold text-blue-600">da ${z.prezzoMq} €/m²</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-[#1a365d] group-hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+                            Apri scheda →
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function apriDettaglioZanzariera(id) {
+            zanzarieraSelezionataId = id;
+            const z = getZanzarieraCorrente();
+            const idx = TIPI_ZANZARIERA.findIndex(item => item.id === id);
+
+            // Mostra calcolatore e comparatore dedicati alla singola tipologia di zanzariera aperta
+            mostraCalcolatoreEComparatore(true);
+
+            document.getElementById('vetrina-catalogo-zanzariere').classList.add('hidden');
+            const wrapper = document.getElementById('scheda-dettaglio-zanzariera-wrapper');
+            wrapper.classList.remove('hidden');
+
+            document.getElementById('zanz-detail-counter-badge').textContent = `Modello ${idx + 1} di ${TIPI_ZANZARIERA.length} • Catalogo Zanzariere`;
+            document.getElementById('zanz-detail-main-title').textContent = z.nome;
+            document.getElementById('zanz-detail-subtitle').textContent = z.codice;
+            document.getElementById('zanz-detail-intro-text').innerHTML = `<p>${z.desc}</p><p class="text-xs text-slate-600">Realizzata interamente su misura in alluminio estruso Made in Italy, completa di accessori e istruzioni di montaggio.</p>`;
+            document.getElementById('zanz-detail-badge-title').textContent = z.badge;
+            document.getElementById('zanz-detail-badge-sub').textContent = z.badgeSub;
+
+            cambiaVistaZanzariera('front');
+
+            document.getElementById('zanz-detail-advantages').innerHTML = `
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                    <h5 class="text-sm font-extrabold text-[#1a365d] mb-1.5">✓ Vantaggi Principali</h5>
+                    <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                        <li>Struttura in alluminio verniciato ad alta resistenza atmosferica</li>
+                        <li>Possibilità di rete nera ad alta visibilità, antipolline o Pet Screen</li>
+                        <li>Scorrimento fluido e silenzioso certificato UNI EN 13561</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                    <h5 class="text-sm font-extrabold text-[#1a365d] mb-1.5">✓ Campi di Applicazione</h5>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Ideale per finestre, portefinestre, balconi e verande. Configurabile a 1 anta, 2 ante a chiusura centrale o a seguire nel calcolatore sottostante.
+                    </p>
+                </div>
+            `;
+
+            // Popola tabella dimensioni consigliate interattiva
+            const tbody = document.getElementById('zanz-size-matrix-body');
+            if (tbody) {
+                const righe = [
+                    { l: '80 - 100 cm', w: 90, mod: [34, 36, 38, 40, 42, 44, 46, 48, 50, 52] },
+                    { l: '101 - 130 cm', w: 120, mod: [38, 40, 42, 44, 46, 48, 50, 52, 56, 60] },
+                    { l: '131 - 160 cm', w: 150, mod: [42, 44, 46, 48, 52, 56, 60, 64, 68, 74] },
+                    { l: '161 - 200 cm', w: 180, mod: [46, 48, 52, 58, 64, 70, 76, 82, 90, 102] }
+                ];
+                const altezze = [212, 218, 224, 230, 236, 242, 248, 254, 260, 268];
+                tbody.innerHTML = righe.map(r => `
+                    <tr>
+                        <td class="p-2 border-r border-slate-200 font-bold text-[#1a365d] text-left bg-slate-50">${r.l}</td>
+                        ${r.mod.map((val, cIdx) => {
+                            const isVento = val >= 49;
+                            return `<td onclick="impostaMisureDaTabella(${r.w}, ${altezze[cIdx]})"
+                                class="p-1.5 border-r border-slate-200 cursor-pointer hover:bg-blue-600 hover:text-white font-semibold transition-colors ${isVento ? 'bg-sky-100/70 text-sky-900' : ''}">
+                                ${val}
+                            </td>`;
+                        }).join('')}
+                    </tr>
+                `).join('');
+            }
+
+            aggiornaInterfacciaEPrezzi();
+            const calcBox = document.getElementById('calcolatore-prezzo-box');
+            if (calcBox) calcBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function tornaAlCatalogoZanzariere() {
+            // Nasconde nuovamente calcolatore e comparatore quando si torna all'elenco delle 30 zanzariere
+            mostraCalcolatoreEComparatore(false);
+            document.getElementById('scheda-dettaglio-zanzariera-wrapper').classList.add('hidden');
+            document.getElementById('vetrina-catalogo-zanzariere').classList.remove('hidden');
+            document.getElementById('vetrina-catalogo-zanzariere').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function cambiaVistaZanzariera(vista) {
+            vistaZanzarieraCorrente = vista;
+            const z = getZanzarieraCorrente();
+            const col = getColoreProfiloCorrente();
+            const mainBox = document.getElementById('zanz-detail-gallery-main');
+            const thumbFront = document.getElementById('thumb-zanz-front');
+            const btnFront = document.getElementById('btn-zanz-view-front');
+            const btnDetail = document.getElementById('btn-zanz-view-detail');
+
+            if (thumbFront) thumbFront.innerHTML = getSvgZanzariera(z.icona, col.hex);
+
+            if (vista === 'front') {
+                btnFront.className = 'w-16 h-16 rounded-xl bg-white border-2 border-[#1a365d] p-1 flex items-center justify-center overflow-hidden cursor-pointer shadow-2xs';
+                btnDetail.className = 'w-16 h-16 rounded-xl bg-white border border-slate-200 hover:border-blue-400 p-1 flex items-center justify-center overflow-hidden cursor-pointer';
+                if (mainBox) {
+                    mainBox.innerHTML = `
+                        <div class="text-center space-y-2">
+                            <div class="scale-125 py-3 flex justify-center">${getSvgZanzariera(z.icona, col.hex)}</div>
+                            <span class="inline-block text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                                ${z.codice} • Finitura ${col.nome}
+                            </span>
+                        </div>
+                    `;
+                }
+            } else {
+                btnDetail.className = 'w-16 h-16 rounded-xl bg-white border-2 border-[#1a365d] p-1 flex items-center justify-center overflow-hidden cursor-pointer shadow-2xs';
+                btnFront.className = 'w-16 h-16 rounded-xl bg-white border border-slate-200 hover:border-blue-400 p-1 flex items-center justify-center overflow-hidden cursor-pointer';
+                if (mainBox) {
+                    mainBox.innerHTML = `
+                        <div class="text-center space-y-2">
+                            <svg viewBox="0 0 220 180" class="w-56 h-44 mx-auto">
+                                <polygon points="55,15 80,15 80,135 55,135" fill="#1e293b"/>
+                                <polygon points="80,15 108,15 108,128 80,128" fill="#cbd5e1"/>
+                                <polygon points="35,136 175,98 185,112 45,150" fill="#334155"/>
+                                <polygon points="55,134 74,129 74,142 55,147" fill="#dc2626"/>
+                                <text x="115" y="45" font-size="11" font-weight="bold" fill="#0f2a4a">Ingombro 22 mm</text>
+                                <text x="118" y="148" font-size="11" font-weight="bold" fill="#dc2626">Guida terra 7 mm</text>
+                            </svg>
+                            <span class="inline-block text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                                Sezione Tecnica Ingombro & Guida Ribassata
+                            </span>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function impostaMisureDaTabella(w, h) {
+            if (inputW) inputW.value = w;
+            if (sliderW) sliderW.value = w;
+            if (inputH) inputH.value = h;
+            if (sliderH) sliderH.value = h;
+            aggiornaInterfacciaEPrezzi();
+            const calcBox = document.getElementById('calcolatore-prezzo-box');
+            if (calcBox) calcBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ==========================================================================
+        // DISEGNO TECNICO DINAMICO, CALCOLATORE PREZZI & COMPARATORE
+        // ==========================================================================
+        function renderDynamicSvg(prod, w, h, ante, colHex) {
+            const box = document.getElementById('dynamic-svg-container');
+            if (!box) return;
+            const stroke = colHex === '#f8fafc' ? '#64748b' : '#0f172a';
+            const isDouble = Number(ante) === 2;
+
+            box.innerHTML = `
+                <svg viewBox="0 0 200 220" class="w-44 h-48">
+                    <!-- Quota Larghezza -->
+                    <line x1="35" y1="16" x2="165" y2="16" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="100" y="12" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">${w} cm</text>
+                    <!-- Quota Altezza -->
+                    <line x1="18" y1="30" x2="18" y2="195" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="12" y="112" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d" transform="rotate(-90 12,112)">${h} cm</text>
+
+                    <!-- Telaio Esterno -->
+                    <rect x="35" y="30" width="130" height="165" rx="3" fill="${colHex}" stroke="${stroke}" stroke-width="2.5"/>
+                    ${isDouble ? `
+                        <!-- Anta Sinistra -->
+                        <rect x="44" y="39" width="53" height="147" fill="#bae6fd" fill-opacity="0.65" stroke="${stroke}" stroke-width="2"/>
+                        <line x1="44" y1="39" x2="97" y2="112" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+                        <line x1="97" y1="112" x2="44" y2="186" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+                        <!-- Anta Destra -->
+                        <rect x="103" y="39" width="53" height="147" fill="#bae6fd" fill-opacity="0.65" stroke="${stroke}" stroke-width="2"/>
+                        <line x1="156" y1="39" x2="103" y2="112" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+                        <line x1="103" y1="112" x2="156" y2="186" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+                        <!-- Maniglia -->
+                        <rect x="98" y="104" width="4" height="18" rx="1.5" fill="#334155"/>
+                    ` : `
+                        <!-- Anta Singola -->
+                        <rect x="45" y="40" width="110" height="145" fill="#bae6fd" fill-opacity="0.65" stroke="${stroke}" stroke-width="2"/>
+                        <line x1="45" y1="40" x2="155" y2="112" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+                        <line x1="155" y1="112" x2="45" y2="185" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+                        <rect x="148" y="104" width="4" height="18" rx="1.5" fill="#334155"/>
+                    `}
+                </svg>
+            `;
+        }
+
+        function calcolaPrezzoUnitario(prezzoMqBase, minMq, wCm, hCm, multVetro = 1) {
+            const areaReale = (wCm / 100) * (hCm / 100);
+            const areaFatturata = Math.max(minMq, areaReale);
+            const colProf = getColoreProfiloCorrente();
+            const colAcc = getColoreAccessoriCorrente();
+            const prezzoConColore = prezzoMqBase * (1 + colProf.extra);
+            return (areaFatturata * prezzoConColore * multVetro) + colAcc.extra;
+        }
+
+        function resetMisure() {
+            if (inputW) inputW.value = 120;
+            if (sliderW) sliderW.value = 120;
+            if (inputH) inputH.value = 140;
+            if (sliderH) sliderH.value = 140;
+            if (selectAnte) selectAnte.value = '2';
+            if (selectVetro) selectVetro.value = '1';
+            if (inputQty) inputQty.value = 1;
+            aggiornaInterfacciaEPrezzi();
+        }
+
+        function aggiornaInterfacciaEPrezzi() {
+            const prod = getProdottoCorrente();
+            const isZanz = prod.id === 'zanzariere';
+            const zanz = getZanzarieraCorrente();
+            const colProf = getColoreProfiloCorrente();
+
+            const w = Math.max(40, Math.min(400, Number(inputW?.value) || 120));
+            const h = Math.max(40, Math.min(300, Number(inputH?.value) || 140));
+            const ante = selectAnte?.value || '2';
+            const multVetro = isZanz ? 1 : (Number(selectVetro?.value) || 1);
+            const qty = Math.max(1, Math.min(50, Number(inputQty?.value) || 1));
+
+            // Mostra/nascondi selettori finestra-specifici (Ante / Vetro) su zanzariere e oscuranti
+            const wrapAnte = document.getElementById('wrapper-ante');
+            const wrapVetro = document.getElementById('wrapper-vetro');
+            if (wrapAnte) wrapAnte.style.display = (isZanz || prod.id === 'tapparelle-oscuranti') ? 'none' : 'block';
+            if (wrapVetro) wrapVetro.style.display = (isZanz || prod.id === 'tapparelle-oscuranti') ? 'none' : 'block';
+
+            // Aggiorna scheda standard
+            const badgeCat = document.getElementById('badge-categoria');
+            const basePriceEl = document.getElementById('selected-product-baseprice');
+            const titleEl = document.getElementById('selected-product-title');
+            const descEl = document.getElementById('selected-product-desc');
+            const uwEl = document.getElementById('spec-uw');
+            const dbEl = document.getElementById('spec-db');
+            const capEl = document.getElementById('dimension-caption');
+
+            if (badgeCat) badgeCat.textContent = prod.categoria;
+            if (basePriceEl) basePriceEl.textContent = `Da ${prod.prezzoMq} € / m²`;
+            if (titleEl) titleEl.textContent = prod.nome;
+            if (descEl) descEl.textContent = prod.desc;
+            if (uwEl) uwEl.textContent = prod.uw;
+            if (dbEl) dbEl.textContent = prod.db;
+            if (capEl) capEl.textContent = `${w} × ${h} cm • ${colProf.nome}`;
+
+            renderDynamicSvg(prod, w, h, ante, colProf.hex);
+
+            // Calcolo area e prezzi
+            const areaReale = (w / 100) * (h / 100);
+            const prezzoMqAttivo = isZanz ? zanz.prezzoMq : prod.prezzoMq;
+            const unitPrice = calcolaPrezzoUnitario(prezzoMqAttivo, prod.minMq, w, h, multVetro);
+            const totalPrice = unitPrice * qty;
+            const bonusPrice = totalPrice * 0.5;
+
+            const areaEl = document.getElementById('calc-area');
+            const unitEl = document.getElementById('calc-unit-price');
+            const totEl = document.getElementById('calc-total-price');
+            const bonusBox = document.getElementById('calc-bonus-box');
+            const bonusEl = document.getElementById('calc-bonus-price');
+
+            if (areaEl) areaEl.textContent = areaReale.toFixed(2).replace('.', ',') + ' m²';
+            if (unitEl) unitEl.textContent = formatEuro(unitPrice);
+            if (totEl) totEl.textContent = formatEuro(totalPrice);
+
+            // Bonus Infissi 50% NASCOSTO sulle zanzariere
+            if (bonusBox) {
+                if (isZanz) {
+                    bonusBox.classList.add('hidden');
+                } else {
+                    bonusBox.classList.remove('hidden');
+                    if (bonusEl) bonusEl.textContent = formatEuro(bonusPrice);
+                }
+            }
+
+            // Aggiorna Comparatore Diretto
+            const compDims = document.getElementById('comp-dims-label');
+            const compPrefix = document.getElementById('comp-title-prefix');
+            const compSub = document.getElementById('comp-subtitle');
+            const compContainer = document.getElementById('material-comparator-cards');
+
+            if (compDims) compDims.textContent = `${w} × ${h} cm`;
+
+            if (compContainer) {
+                if (isZanz) {
+                    if (compPrefix) compPrefix.textContent = `Confronta "${zanz.codice}" con altri modelli a parità di misure`;
+                    if (compSub) compSub.textContent = 'Clicca su un modello per aprire la sua scheda';
+                    const altriModelli = TIPI_ZANZARIERA.filter(m => m.id !== zanz.id).slice(0, 2);
+                    const modelliConfronto = [zanz, ...altriModelli];
+
+                    compContainer.innerHTML = modelliConfronto.map(m => {
+                        const prezzoMod = calcolaPrezzoUnitario(m.prezzoMq, 1.0, w, h, 1) * qty;
+                        const selezionato = m.id === zanzarieraSelezionataId;
+                        return `
+                            <div onclick="apriDettaglioZanzariera('${m.id}')"
+                                class="rounded-xl p-4 border transition-all cursor-pointer ${selezionato ? 'bg-blue-50/70 border-[#1a365d] shadow-xs' : 'bg-slate-50 border-slate-200 hover:border-blue-300'}">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-bold uppercase text-blue-600">${m.codice}</span>
+                                    ${selezionato ? '<span class="text-[10px] font-bold bg-[#1a365d] text-white px-2 py-0.5 rounded-full">Attiva</span>' : ''}
+                                </div>
+                                <div class="text-sm font-extrabold text-[#1a365d] mt-0.5 line-clamp-1">${m.nome}</div>
+                                <div class="text-xl font-extrabold text-[#1a365d] mt-2">${formatEuro(prezzoMod)}</div>
+                                <div class="text-[11px] text-slate-500 mt-1">${m.prezzoMq} €/m² • ${m.badge}</div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    if (compPrefix) compPrefix.textContent = 'Confronta i materiali a parità di misure';
+                    if (compSub) compSub.textContent = 'Clicca su un materiale per selezionarlo';
+                    const materiali = PRODOTTI_CATALOGO.filter(p => ['finestra-pvc', 'finestra-alluminio', 'finestra-legno-alluminio'].includes(p.id));
+
+                    compContainer.innerHTML = materiali.map(mat => {
+                        const prezzoMat = calcolaPrezzoUnitario(mat.prezzoMq, mat.minMq, w, h, multVetro) * qty;
+                        const selezionato = mat.id === prodottoSelezionatoId;
+                        return `
+                            <div onclick="selezionaProdottoCatalogo('${mat.id}')"
+                                class="rounded-xl p-4 border transition-all cursor-pointer ${selezionato ? 'bg-blue-50/70 border-[#1a365d] shadow-xs' : 'bg-slate-50 border-slate-200 hover:border-blue-300'}">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-bold uppercase text-blue-600">Uw ${mat.uw}</span>
+                                    ${selezionato ? '<span class="text-[10px] font-bold bg-[#1a365d] text-white px-2 py-0.5 rounded-full">Attivo</span>' : ''}
+                                </div>
+                                <div class="text-sm font-extrabold text-[#1a365d] mt-1">${mat.nome}</div>
+                                <div class="text-xl font-extrabold text-[#1a365d] mt-2">${formatEuro(prezzoMat)}</div>
+                                <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">Con Bonus 50%: ${formatEuro(prezzoMat * 0.5)}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        // ==========================================================================
+        // ELENCO PREVENTIVO MULTI-PRODOTTO & INVIO MODULO CONTATTI
+        // ==========================================================================
+        function inviaConfigurazioneAlModulo() {
+            const prod = getProdottoCorrente();
+            const isZanz = prod.id === 'zanzariere';
+            const zanz = getZanzarieraCorrente();
+            const colProf = getColoreProfiloCorrente();
+            const colAcc = getColoreAccessoriCorrente();
+
+            const w = Math.max(40, Math.min(400, Number(inputW?.value) || 120));
+            const h = Math.max(40, Math.min(300, Number(inputH?.value) || 140));
+            const ante = selectAnte?.value || '2';
+            const multVetro = isZanz ? 1 : (Number(selectVetro?.value) || 1);
+            const qty = Math.max(1, Math.min(50, Number(inputQty?.value) || 1));
+
+            const prezzoMqAttivo = isZanz ? zanz.prezzoMq : prod.prezzoMq;
+            const unitPrice = calcolaPrezzoUnitario(prezzoMqAttivo, prod.minMq, w, h, multVetro);
+            const subtotale = unitPrice * qty;
+
+            let titoloVoce = prod.nome;
+            let dettagliVoce = `${w} × ${h} cm • Colore: ${colProf.nome}`;
+
+            if (isZanz) {
+                const zAnte = document.getElementById('select-zanz-ante')?.value || '1 Anta';
+                const zRete = document.getElementById('select-zanz-rete')?.value || 'Rete Nera';
+                const zMis = document.getElementById('select-zanz-misura')?.value || 'Misura Finita';
+                titoloVoce = `Zanzariera ${zanz.codice} - ${zanz.nome}`;
+                dettagliVoce = `${w} × ${h} cm (${zMis}) • ${zAnte} • ${zRete} • Telaio: ${colProf.nome}`;
+            } else if (prod.id !== 'tapparelle-oscuranti') {
+                const vetroLabel = selectVetro?.options[selectVetro.selectedIndex]?.text || 'Doppio Vetro';
+                dettagliVoce = `${w} × ${h} cm • ${ante} Ante • ${vetroLabel} • Profilo: ${colProf.nome} • Accessori: ${colAcc.nome}`;
+            }
+
+            listaPreventivo.push({
+                id: Date.now(),
+                titolo: titoloVoce,
+                dettagli: dettagliVoce,
+                qty: qty,
+                subtotale: subtotale,
+                isZanzariera: isZanz
+            });
+
+            renderListaPreventivo();
+            aggiornaTestoModuloDaLista();
+
+            const toast = document.getElementById('toast-aggiunto');
+            if (toast) {
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 2600);
+            }
+        }
+
+        function rimuoviVocePreventivo(id) {
+            listaPreventivo = listaPreventivo.filter(item => item.id !== id);
+            renderListaPreventivo();
+            aggiornaTestoModuloDaLista();
+        }
+
+        function svuotaListaPreventivo() {
+            listaPreventivo = [];
+            renderListaPreventivo();
+            aggiornaTestoModuloDaLista();
+        }
+
+        function renderListaPreventivo() {
+            const countEl = document.getElementById('lista-preventivo-count');
+            const topCountEl = document.getElementById('topbar-cart-count');
+            const sideBadge = document.getElementById('sidebar-cart-badge');
+            const sideCount = document.getElementById('sidebar-cart-count');
+            const sideTotal = document.getElementById('sidebar-cart-total');
+
+            const vuotaEl = document.getElementById('lista-preventivo-vuota');
+            const itemsEl = document.getElementById('lista-preventivo-items');
+            const footerEl = document.getElementById('lista-preventivo-footer');
+            const btnSvuota = document.getElementById('btn-svuota-lista');
+
+            const totalePezzi = listaPreventivo.reduce((acc, item) => acc + item.qty, 0);
+            const totaleGenerale = listaPreventivo.reduce((acc, item) => acc + item.subtotale, 0);
+            const totaleConBonus = listaPreventivo.reduce((acc, item) => acc + (item.isZanzariera ? item.subtotale : item.subtotale * 0.5), 0);
+
+            if (countEl) countEl.textContent = totalePezzi;
+            if (topCountEl) topCountEl.textContent = totalePezzi;
+            if (sideCount) sideCount.textContent = totalePezzi;
+            if (sideTotal) sideTotal.textContent = formatEuro(totaleGenerale);
+            if (sideBadge) {
+                if (totalePezzi > 0) sideBadge.classList.remove('hidden');
+                else sideBadge.classList.add('hidden');
+            }
+
+            if (listaPreventivo.length === 0) {
+                if (vuotaEl) vuotaEl.classList.remove('hidden');
+                if (itemsEl) itemsEl.classList.add('hidden');
+                if (footerEl) footerEl.classList.add('hidden');
+                if (btnSvuota) btnSvuota.classList.add('hidden');
+                return;
+            }
+
+            if (vuotaEl) vuotaEl.classList.add('hidden');
+            if (itemsEl) itemsEl.classList.remove('hidden');
+            if (footerEl) footerEl.classList.remove('hidden');
+            if (btnSvuota) btnSvuota.classList.remove('hidden');
+
+            if (itemsEl) {
+                itemsEl.innerHTML = listaPreventivo.map((item, index) => `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-sm font-extrabold text-[#1a365d]">
+                                ${index + 1}. ${item.titolo} <span class="text-blue-600">(×${item.qty})</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">${item.dettagli}</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <div class="text-right">
+                                <div class="text-sm font-extrabold text-[#1a365d]">${formatEuro(item.subtotale)}</div>
+                                ${item.isZanzariera ? '' : `<div class="text-[11px] font-semibold text-emerald-700">Con Bonus 50%: ${formatEuro(item.subtotale * 0.5)}</div>`}
+                            </div>
+                            <button type="button" onclick="rimuoviVocePreventivo(${item.id})"
+                                class="text-xs font-bold text-red-500 hover:text-red-700 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const totPezziEl = document.getElementById('lista-totale-pezzi');
+            const totGenEl = document.getElementById('lista-totale-generale');
+            const totBonusBadge = document.getElementById('lista-totale-bonus-badge');
+            const totBonusEl = document.getElementById('lista-totale-bonus');
+
+            if (totPezziEl) totPezziEl.textContent = `${totalePezzi} ${totalePezzi === 1 ? 'pezzo' : 'pezzi'}`;
+            if (totGenEl) totGenEl.textContent = formatEuro(totaleGenerale);
+
+            const haProdottiConBonus = listaPreventivo.some(i => !i.isZanzariera);
+            if (totBonusBadge) {
+                if (haProdottiConBonus) {
+                    totBonusBadge.classList.remove('hidden');
+                    if (totBonusEl) totBonusEl.textContent = formatEuro(totaleConBonus);
+                } else {
+                    totBonusBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        function aggiornaTestoModuloDaLista() {
+            const textarea = document.getElementById('messaggio');
+            if (!textarea) return;
+            if (listaPreventivo.length === 0) {
+                textarea.value = '';
+                return;
+            }
+            const righe = listaPreventivo.map((item, idx) =>
+                `${idx + 1}) ${item.titolo} [Q.tà: ${item.qty}] - ${item.dettagli} -> Stimato: ${formatEuro(item.subtotale)}`
+            );
+            const tot = listaPreventivo.reduce((acc, i) => acc + i.subtotale, 0);
+            textarea.value = `Buongiorno SERRAMENTITALY, desidero ricevere un preventivo per la seguente configurazione:\n\n${righe.join('\n')}\n\nTotale indicativo stimato: ${formatEuro(tot)}`;
+        }
+
+        function procediAlModuloConLista() {
+            aggiornaTestoModuloDaLista();
+            const contatti = document.getElementById('contatti');
+            if (contatti) contatti.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Event Listeners input calcolatore
+        if (inputW && sliderW) {
+            inputW.addEventListener('input', () => { sliderW.value = inputW.value; aggiornaInterfacciaEPrezzi(); });
+            sliderW.addEventListener('input', () => { inputW.value = sliderW.value; aggiornaInterfacciaEPrezzi(); });
+        }
+        if (inputH && sliderH) {
+            inputH.addEventListener('input', () => { sliderH.value = inputH.value; aggiornaInterfacciaEPrezzi(); });
+            sliderH.addEventListener('input', () => { inputH.value = sliderH.value; aggiornaInterfacciaEPrezzi(); });
+        }
+        if (selectAnte) selectAnte.addEventListener('change', aggiornaInterfacciaEPrezzi);
+        if (selectVetro) selectVetro.addEventListener('change', aggiornaInterfacciaEPrezzi);
+        if (inputQty) inputQty.addEventListener('input', aggiornaInterfacciaEPrezzi);
+
+        // Gestione invio modulo contatti
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactForm.classList.add('hidden');
+                if (formFeedback) formFeedback.classList.remove('hidden');
+            });
+        }
+
+        function resetModulo() {
+            if (contactForm) {
+                contactForm.reset();
+                contactForm.classList.remove('hidden');
+            }
+            if (formFeedback) formFeedback.classList.add('hidden');
+        }
+
+        // Inizializzazione al caricamento
+        renderSidebar();
+        renderSelettoriColori();
+        renderTipiZanzariera();
+        aggiornaInterfacciaEPrezzi();
+    </script>
+</body>
+</html>
